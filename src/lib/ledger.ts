@@ -88,12 +88,14 @@ export function slugifySpecies(name: string): string {
 const PHOTO_ALIASES: Record<string, string> = {
 	// Ledger writes "Mountaingem" in species lists but "mountain-gem" as the key.
 	'green-throated-mountaingem': 'green-throated-mountain-gem',
+	'amethyst-throated-mountaingem': 'amethyst-throated-mountain-gem',
 	// The ledger's own note: "Spizaetus tyrannus = Black Hawk-Eagle".
 	'black-hawk-eagle': 'black-crested-eagle',
 	// Same bird, longer form used as the photo key.
-	'royal-flycatcher': 'tropical-royal-flycatcher'
-	// NB the ledger spells Montezuma('s) Oropendola both ways across sites, but
-	// there is no photo under either, so no alias is needed yet.
+	'royal-flycatcher': 'tropical-royal-flycatcher',
+	// The ledger spells Montezuma('s) Oropendola both ways across sites; the
+	// photo is filed under the eBird spelling.
+	'montezumas-oropendola': 'montezuma-oropendola'
 };
 
 /**

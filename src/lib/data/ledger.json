@@ -393,7 +393,9 @@
 			"files": [
 				"yellow-winged-cacique-si9c5eXF04ZJMbgB.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: la-sepultura"
+			],
 			"note": ""
 		},
 		"white-tailed-kite": {
@@ -446,7 +448,9 @@
 				"tropical-royal-flycatcher-1-anIw6HaxJjuJCPks.jpg",
 				"tropical-royal-flycatcher-2-MBjoqrsHyfL3xJAi.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: palenque"
+			],
 			"note": ""
 		},
 		"stub-tailed-spadebill": {
@@ -461,13 +465,26 @@
 		},
 		"slender-sheartail": {
 			"name": "Slender Sheartail",
-			"star": false,
-			"credit": "Sergio Gómez Villaverde",
+			"star": true,
+			"credit": "Andrés Ornelas",
 			"files": [
+				"slender-sheartail-andres-2.jpg",
+				"slender-sheartail-andres-1.jpg",
+				"slender-sheartail-andres-3.jpg",
 				"slender-sheartail-qMw7TVBhS9Q1882N.jpg"
 			],
-			"used_on": [],
-			"note": ""
+			"used_on": [
+				"Tour: Sumidero Canyon",
+				"Tour: Comitán",
+				"Tour: Full Endemics"
+			],
+			"note": "Andrés Ornelas: a male at a flower, a male in flight showing the gorget, and a female (November 2026). Sergio's male stays in the set.",
+			"credits": [
+				"Andrés Ornelas",
+				"Andrés Ornelas",
+				"Andrés Ornelas",
+				"Sergio Gómez Villaverde"
+			]
 		},
 		"slate-colored-solitaire": {
 			"name": "Slate Colored Solitaire",
@@ -486,7 +503,9 @@
 			"files": [
 				"scarlet-macaw-VuZUDrvypQ0vU3dv.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: palenque"
+			],
 			"note": ""
 		},
 		"red-lored-amazon": {
@@ -517,7 +536,9 @@
 				"mountain-trogon-M4lDamBkHGnFnPex.jpg",
 				"mountain-trogon-2-SLizb4Wf8opo6wqS.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: san-cristobal"
+			],
 			"note": ""
 		},
 		"long-billed-hermit": {
@@ -527,7 +548,10 @@
 			"files": [
 				"long-billed-hermit-udoN9iLQ0FDb0kw7.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: palenque",
+				"Tour: lowland-jungles"
+			],
 			"note": ""
 		},
 		"lessons-motmot": {
@@ -578,7 +602,9 @@
 			"files": [
 				"azure-hooded-jay-w6Bqp2psIEeDOfzQ.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: montebello-lakes"
+			],
 			"note": ""
 		},
 		"bearded-screech-owl": {
@@ -590,7 +616,8 @@
 				"screech-owl-dOq8VPoBxgFQDKM9.jpg"
 			],
 			"used_on": [
-				"Homepage"
+				"Homepage",
+				"Tour: san-cristobal"
 			],
 			"note": ""
 		},
@@ -611,7 +638,9 @@
 			"files": [
 				"black-capped-swallow-vYDUGfI4yq2m07pL.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: san-cristobal"
+			],
 			"note": ""
 		},
 		"black-headed-nightingale-thrush": {
@@ -631,7 +660,9 @@
 			"files": [
 				"black-headed-trogon-8fNX9TIpLIQYBb1q.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: lowland-jungles"
+			],
 			"note": ""
 		},
 		"blue-and-white-mockingbird": {
@@ -678,7 +709,8 @@
 			],
 			"used_on": [
 				"Day: Palenque",
-				"Multi-day hub"
+				"Multi-day hub",
+				"Tour: lowland-jungles"
 			],
 			"note": ""
 		},
@@ -707,7 +739,8 @@
 				"gartered-trogon-mP432bzGwoUoL9jv.jpg"
 			],
 			"used_on": [
-				"Day: Sumidero Canyon"
+				"Day: Sumidero Canyon",
+				"Tour: lowland-jungles"
 			],
 			"note": ""
 		},
@@ -720,7 +753,9 @@
 			],
 			"used_on": [
 				"Day: Sumidero Canyon",
-				"Homepage"
+				"Homepage",
+				"Tour: comitan",
+				"Tour: la-sepultura"
 			],
 			"note": ""
 		},
@@ -744,7 +779,9 @@
 				"sabes_aves_blue-throated_motmot-NFfUHZuU255VnhZE.JPG"
 			],
 			"used_on": [
-				"Day: San Cristóbal"
+				"Day: San Cristóbal",
+				"Tour: montebello-lakes",
+				"Tour: full-endemics"
 			],
 			"note": ""
 		},
@@ -757,7 +794,8 @@
 				"sabes_aves_rufous-browed_wren-ozWNJPc9Zns8f5zO.JPG"
 			],
 			"used_on": [
-				"Day: San Cristóbal"
+				"Day: San Cristóbal",
+				"Tour: montebello-lakes"
 			],
 			"note": ""
 		},
@@ -770,7 +808,8 @@
 				"rivolis-hummingbird-sergio.jpg"
 			],
 			"used_on": [
-				"Day: San Cristóbal"
+				"Day: San Cristóbal",
+				"Tour: volcano-endemics"
 			],
 			"note": "1 added from Sergio, September 2026.",
 			"credits": [
@@ -816,7 +855,8 @@
 				"sabes_aves_wine-thorated_hummingbird-2-A1azLaRJ6zsGPE7K.jpg"
 			],
 			"used_on": [
-				"Homepage"
+				"Homepage",
+				"Tour: full-endemics"
 			],
 			"note": "best wine-throated image"
 		},
@@ -875,7 +915,8 @@
 				"white-necked-jacobin-female-Yan0qorZz9t99oea.jpg"
 			],
 			"used_on": [
-				"Day: Palenque"
+				"Day: Palenque",
+				"Tour: lowland-jungles"
 			],
 			"note": ""
 		},
@@ -912,7 +953,8 @@
 			"used_on": [
 				"Homepage",
 				"Multi-day card: Volcano Endemics",
-				"Multi-day hub"
+				"Multi-day hub",
+				"Tour: full-endemics"
 			],
 			"note": ""
 		},
@@ -966,7 +1008,9 @@
 			"files": [
 				"green-jay-YyvZrOK740uXWDkj.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: sumidero-canyon"
+			],
 			"note": ""
 		},
 		"banded-wren": {
@@ -1023,7 +1067,8 @@
 				"long-tailed-manakin-photo_-jaime-pa-c-rez-AoPWPGpV7yI0kkl5.jpg"
 			],
 			"used_on": [
-				"Homepage"
+				"Homepage",
+				"Tour: chiapas-highlights"
 			],
 			"note": ""
 		},
@@ -1088,7 +1133,9 @@
 			"files": [
 				"orange-billed-sparrow-6rtCVugU4t4NXihw.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: palenque"
+			],
 			"note": ""
 		},
 		"ruddy-woodcreeper": {
@@ -1108,7 +1155,9 @@
 			"files": [
 				"chestnut-colored-woodpecker-fJveeYxWlhA8lIq5.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: palenque"
+			],
 			"note": ""
 		},
 		"pale-billed-woodpecker": {
@@ -1148,7 +1197,9 @@
 			"files": [
 				"white-bellied-emerald-cEQBTGN5POPqGI5S.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: palenque"
+			],
 			"note": ""
 		},
 		"gray-throated-chat": {
@@ -1208,7 +1259,11 @@
 			"files": [
 				"unicolored-jay-s7sJYdXMbsQy4iJO.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: san-cristobal",
+				"Tour: montebello-lakes",
+				"Tour: full-endemics"
+			],
 			"note": ""
 		},
 		"hooded-grosbeak": {
@@ -1405,7 +1460,9 @@
 				"white-throated-magpie-jay-4ffUHK2dtXrFJStK.jpg"
 			],
 			"used_on": [
-				"Day: Sumidero Canyon"
+				"Day: Sumidero Canyon",
+				"Tour: la-sepultura",
+				"Tour: chiapas-highlights"
 			],
 			"note": ""
 		},
@@ -1418,7 +1475,8 @@
 			],
 			"used_on": [
 				"Homepage",
-				"Trip reports"
+				"Trip reports",
+				"Tour: full-endemics"
 			],
 			"note": "File was already in the image set and used on the site; the ledger entry was missing, so the map showed no photo for it."
 		},
@@ -1439,7 +1497,9 @@
 			"files": [
 				"lesser-ground-cuckoo-sergio.jpg"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: la-sepultura"
+			],
 			"note": "Added September 2026 from Sergio."
 		},
 		"citreoline-trogon": {
@@ -1460,7 +1520,9 @@
 			"files": [
 				"green-fronted-hummingbird-sergio.png"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: sumidero-canyon"
+			],
 			"note": "Added September 2026 from Sergio."
 		},
 		"flame-colored-tanager": {
@@ -1470,7 +1532,9 @@
 			"files": [
 				"flame-colored-tanager-sergio.png"
 			],
-			"used_on": [],
+			"used_on": [
+				"Tour: montebello-lakes"
+			],
 			"note": "Added September 2026 from Sergio."
 		},
 		"cinnamon-tailed-sparrow": {
@@ -1493,6 +1557,361 @@
 			],
 			"used_on": [],
 			"note": "Added September 2026 from Sergio."
+		},
+		"garnet-throated-hummingbird": {
+			"name": "Garnet-throated Hummingbird",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"garnet-throated-hummingbird-andres-2.jpg",
+				"garnet-throated-hummingbird-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: San Cristóbal",
+				"Tour: Volcano Endemics",
+				"Tour: Full Endemics",
+				"Tour: chiapas-highlights"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"amethyst-throated-mountain-gem": {
+			"name": "Amethyst-throated Mountain-gem",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"amethyst-throated-mountain-gem-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: San Cristóbal"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"rufous-collared-robin": {
+			"name": "Rufous-collared Robin",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"rufous-collared-robin-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: San Cristóbal",
+				"Tour: volcano-endemics"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"golden-browed-warbler": {
+			"name": "Golden-browed Warbler",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"golden-browed-warbler-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: San Cristóbal"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"plain-capped-starthroat": {
+			"name": "Plain-capped Starthroat",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"plain-capped-starthroat-andres-1.jpg",
+				"plain-capped-starthroat-andres-2.jpg"
+			],
+			"used_on": [
+				"Tour: Sumidero Canyon"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"canivets-emerald": {
+			"name": "Canivet's Emerald",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"canivets-emerald-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Comitán"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"collared-trogon": {
+			"name": "Collared Trogon",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"collared-trogon-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Montebello Lakes"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"brown-backed-solitaire": {
+			"name": "Brown-backed Solitaire",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"brown-backed-solitaire-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Montebello Lakes"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"orange-billed-nightingale-thrush": {
+			"name": "Orange-billed Nightingale-Thrush",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"orange-billed-nightingale-thrush-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Montebello Lakes"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"purple-crowned-fairy": {
+			"name": "Purple-crowned Fairy",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"purple-crowned-fairy-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Lowland Jungles"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"king-vulture": {
+			"name": "King Vulture",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"king-vulture-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Palenque",
+				"Tour: Lowland Jungles"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"black-cheeked-woodpecker": {
+			"name": "Black-cheeked Woodpecker",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"black-cheeked-woodpecker-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Palenque",
+				"Tour: lowland-jungles"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"golden-hooded-tanager": {
+			"name": "Golden-hooded Tanager",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"golden-hooded-tanager-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Lowland Jungles"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"west-mexican-chachalaca": {
+			"name": "West Mexican Chachalaca",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"west-mexican-chachalaca-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: La Sepultura"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"rufous-tailed-jacamar": {
+			"name": "Rufous-tailed Jacamar",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"rufous-tailed-jacamar-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Palenque",
+				"Tour: Lowland Jungles"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"montezuma-oropendola": {
+			"name": "Montezuma Oropendola",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"montezuma-oropendola-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Palenque",
+				"Tour: Lowland Jungles"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"red-legged-honeycreeper": {
+			"name": "Red-legged Honeycreeper",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"red-legged-honeycreeper-andres-2.jpg",
+				"red-legged-honeycreeper-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Lowland Jungles"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"violet-sabrewing": {
+			"name": "Violet Sabrewing",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"violet-sabrewing-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Palenque"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"northern-emerald-toucanet": {
+			"name": "Northern Emerald-Toucanet",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"northern-emerald-toucanet-andres-2.jpg",
+				"northern-emerald-toucanet-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Montebello Lakes"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"strong-billed-woodcreeper": {
+			"name": "Strong-billed Woodcreeper",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"strong-billed-woodcreeper-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Montebello Lakes"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"botteris-sparrow": {
+			"name": "Botteri's Sparrow",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"botteris-sparrow-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Comitán"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"rock-wren": {
+			"name": "Rock Wren",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"rock-wren-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Comitán"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"guatemalan-flicker": {
+			"name": "Guatemalan Flicker",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"guatemalan-flicker-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: San Cristóbal",
+				"Tour: Comitán"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"cinnamon-bellied-flowerpiercer": {
+			"name": "Cinnamon-bellied Flowerpiercer",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"cinnamon-bellied-flowerpiercer-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: San Cristóbal"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"stripe-headed-sparrow": {
+			"name": "Stripe-headed Sparrow",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"stripe-headed-sparrow-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: La Sepultura"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"rufous-and-white-wren": {
+			"name": "Rufous-and-white Wren",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"rufous-and-white-wren-andres-1.jpg"
+			],
+			"used_on": [
+				"Tour: Volcano Endemics"
+			],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"berylline-hummingbird": {
+			"name": "Berylline Hummingbird",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"berylline-hummingbird-andres-1.jpg"
+			],
+			"used_on": [],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"mountain-thrush": {
+			"name": "Mountain Thrush",
+			"star": false,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"mountain-thrush-andres-1.jpg"
+			],
+			"used_on": [],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
+		},
+		"stripe-tailed-hummingbird": {
+			"name": "Stripe-tailed Hummingbird",
+			"star": true,
+			"credit": "Andrés Ornelas",
+			"files": [
+				"stripe-tailed-hummingbird-andres-1.jpg"
+			],
+			"used_on": [],
+			"note": "From Andrés Ornelas's Dropbox, November 2026."
 		}
 	},
 	"tours": {

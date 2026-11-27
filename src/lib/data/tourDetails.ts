@@ -244,6 +244,75 @@ export const tourDetails: TourDetail[] = [
 				"full": asset("images/cloud-forest-birding-montetik-viewpoint-profile-m6L2jlGWKxSEPljw-full.webp"),
 				"alt": "Cloud forest at the Montetik viewpoint",
 				"caption": "Cloud forest at the Montetik viewpoint"
+			},
+			{
+				"thumb": asset("images/garnet-throated-hummingbird-andres-1-thumb.webp"),
+				"full": asset("images/garnet-throated-hummingbird-andres-1-full.webp"),
+				"alt": "Garnet-throated Hummingbird",
+				"caption": "Garnet-throated Hummingbird",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/amethyst-throated-mountain-gem-andres-1-thumb.webp"),
+				"full": asset("images/amethyst-throated-mountain-gem-andres-1-full.webp"),
+				"alt": "Amethyst-throated Mountain-gem",
+				"caption": "Amethyst-throated Mountain-gem",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/rufous-collared-robin-andres-1-thumb.webp"),
+				"full": asset("images/rufous-collared-robin-andres-1-full.webp"),
+				"alt": "Rufous-collared Robin",
+				"caption": "Rufous-collared Robin",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/golden-browed-warbler-andres-1-thumb.webp"),
+				"full": asset("images/golden-browed-warbler-andres-1-full.webp"),
+				"alt": "Golden-browed Warbler",
+				"caption": "Golden-browed Warbler",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/mountain-trogon-M4lDamBkHGnFnPex-thumb.webp"),
+				"full": asset("images/mountain-trogon-M4lDamBkHGnFnPex-full.webp"),
+				"alt": "Mountain Trogon",
+				"caption": "Mountain Trogon",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/unicolored-jay-s7sJYdXMbsQy4iJO-thumb.webp"),
+				"full": asset("images/unicolored-jay-s7sJYdXMbsQy4iJO-full.webp"),
+				"alt": "Unicolored Jay",
+				"caption": "Unicolored Jay"
+			},
+			{
+				"thumb": asset("images/bearded-screech-owl-B5Fngu1MgWbNIBDY-thumb.webp"),
+				"full": asset("images/bearded-screech-owl-B5Fngu1MgWbNIBDY-full.webp"),
+				"alt": "Bearded Screech-Owl",
+				"caption": "Bearded Screech-Owl",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/black-capped-swallow-vYDUGfI4yq2m07pL-thumb.webp"),
+				"full": asset("images/black-capped-swallow-vYDUGfI4yq2m07pL-full.webp"),
+				"alt": "Black-capped Swallow",
+				"caption": "Black-capped Swallow",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/guatemalan-flicker-andres-1-thumb.webp"),
+				"full": asset("images/guatemalan-flicker-andres-1-full.webp"),
+				"alt": "Guatemalan Flicker",
+				"caption": "Guatemalan Flicker",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/cinnamon-bellied-flowerpiercer-andres-1-thumb.webp"),
+				"full": asset("images/cinnamon-bellied-flowerpiercer-andres-1-full.webp"),
+				"alt": "Cinnamon-bellied Flowerpiercer",
+				"caption": "Cinnamon-bellied Flowerpiercer",
+				"credit": "Andrés Ornelas"
 			}
 		],
 		"habitat": "Pine-oak & cloud forest · 2,200 m",
@@ -348,6 +417,80 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Black-headed Trogon",
 				"caption": "Black-headed Trogon",
 				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/king-vulture-andres-1-thumb.webp"),
+				"full": asset("images/king-vulture-andres-1-full.webp"),
+				"alt": "King Vulture",
+				"caption": "King Vulture",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/black-cheeked-woodpecker-andres-1-thumb.webp"),
+				"full": asset("images/black-cheeked-woodpecker-andres-1-full.webp"),
+				"alt": "Black-cheeked Woodpecker",
+				"caption": "Black-cheeked Woodpecker",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/scarlet-macaw-VuZUDrvypQ0vU3dv-thumb.webp"),
+				"full": asset("images/scarlet-macaw-VuZUDrvypQ0vU3dv-full.webp"),
+				"alt": "Scarlet Macaw",
+				"caption": "Scarlet Macaw",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/long-billed-hermit-udoN9iLQ0FDb0kw7-thumb.webp"),
+				"full": asset("images/long-billed-hermit-udoN9iLQ0FDb0kw7-full.webp"),
+				"alt": "Long-billed Hermit",
+				"caption": "Long-billed Hermit",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/chestnut-colored-woodpecker-fJveeYxWlhA8lIq5-thumb.webp"),
+				"full": asset("images/chestnut-colored-woodpecker-fJveeYxWlhA8lIq5-full.webp"),
+				"alt": "Chestnut-colored Woodpecker",
+				"caption": "Chestnut-colored Woodpecker"
+			},
+			{
+				"thumb": asset("images/white-bellied-emerald-cEQBTGN5POPqGI5S-thumb.webp"),
+				"full": asset("images/white-bellied-emerald-cEQBTGN5POPqGI5S-full.webp"),
+				"alt": "White-bellied Emerald",
+				"caption": "White-bellied Emerald"
+			},
+			{
+				"thumb": asset("images/orange-billed-sparrow-6rtCVugU4t4NXihw-thumb.webp"),
+				"full": asset("images/orange-billed-sparrow-6rtCVugU4t4NXihw-full.webp"),
+				"alt": "Orange-billed Sparrow",
+				"caption": "Orange-billed Sparrow"
+			},
+			{
+				"thumb": asset("images/tropical-royal-flycatcher-1-anIw6HaxJjuJCPks-thumb.webp"),
+				"full": asset("images/tropical-royal-flycatcher-1-anIw6HaxJjuJCPks-full.webp"),
+				"alt": "Tropical Royal Flycatcher",
+				"caption": "Tropical Royal Flycatcher",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/rufous-tailed-jacamar-andres-1-thumb.webp"),
+				"full": asset("images/rufous-tailed-jacamar-andres-1-full.webp"),
+				"alt": "Rufous-tailed Jacamar",
+				"caption": "Rufous-tailed Jacamar",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/montezuma-oropendola-andres-1-thumb.webp"),
+				"full": asset("images/montezuma-oropendola-andres-1-full.webp"),
+				"alt": "Montezuma Oropendola",
+				"caption": "Montezuma Oropendola",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/violet-sabrewing-andres-1-thumb.webp"),
+				"full": asset("images/violet-sabrewing-andres-1-full.webp"),
+				"alt": "Violet Sabrewing",
+				"caption": "Violet Sabrewing",
+				"credit": "Andrés Ornelas"
 			}
 		],
 		"habitat": "Tropical rainforest · Maya ruins",
@@ -491,6 +634,34 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Lesser Ground-Cuckoo",
 				"caption": "Lesser Ground-Cuckoo",
 				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/slender-sheartail-andres-1-thumb.webp"),
+				"full": asset("images/slender-sheartail-andres-1-full.webp"),
+				"alt": "Slender Sheartail",
+				"caption": "Slender Sheartail",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/plain-capped-starthroat-andres-1-thumb.webp"),
+				"full": asset("images/plain-capped-starthroat-andres-1-full.webp"),
+				"alt": "Plain-capped Starthroat",
+				"caption": "Plain-capped Starthroat",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/green-jay-YyvZrOK740uXWDkj-thumb.webp"),
+				"full": asset("images/green-jay-YyvZrOK740uXWDkj-full.webp"),
+				"alt": "Green Jay",
+				"caption": "Green Jay",
+				"credit": "Nagi Aboulenein"
+			},
+			{
+				"thumb": asset("images/green-fronted-hummingbird-sergio-thumb.webp"),
+				"full": asset("images/green-fronted-hummingbird-sergio-full.webp"),
+				"alt": "Green-fronted Hummingbird",
+				"caption": "Green-fronted Hummingbird",
+				"credit": "Sergio Gómez Villaverde"
 			}
 		],
 		"habitat": "Deciduous forest · 1,000 m above the river",
@@ -544,10 +715,18 @@ export const tourDetails: TourDetail[] = [
 		],
 		"gallery": [
 			{
-				"thumb": asset("images/saves_aves_slender_sheartail-mk3JZ2XwRgceMJ7G-thumb.webp"),
-				"full": asset("images/saves_aves_slender_sheartail-mk3JZ2XwRgceMJ7G-full.webp"),
+				"thumb": asset("images/slender-sheartail-andres-2-thumb.webp"),
+				"full": asset("images/slender-sheartail-andres-2-full.webp"),
 				"alt": "Slender Sheartail",
-				"caption": "Slender Sheartail"
+				"caption": "Slender Sheartail",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/slender-sheartail-andres-3-thumb.webp"),
+				"full": asset("images/slender-sheartail-andres-3-full.webp"),
+				"alt": "Slender Sheartail (female)",
+				"caption": "Slender Sheartail (female)",
+				"credit": "Andrés Ornelas"
 			},
 			{
 				"thumb": asset("images/saves_aves_belted_flyctacher-yle4qopkavupwgkq_le_upscale_prime_light_ai_30-W0ccOL9OyvD1PW60-thumb.webp"),
@@ -593,6 +772,40 @@ export const tourDetails: TourDetail[] = [
 				"alt": "White-tailed Kite",
 				"caption": "White-tailed Kite",
 				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/canivets-emerald-andres-1-thumb.webp"),
+				"full": asset("images/canivets-emerald-andres-1-full.webp"),
+				"alt": "Canivet's Emerald",
+				"caption": "Canivet's Emerald",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/russet-crowned-motmot-AR0MD0JLlJi4JGXO-thumb.webp"),
+				"full": asset("images/russet-crowned-motmot-AR0MD0JLlJi4JGXO-full.webp"),
+				"alt": "Russet-crowned Motmot",
+				"caption": "Russet-crowned Motmot"
+			},
+			{
+				"thumb": asset("images/rock-wren-andres-1-thumb.webp"),
+				"full": asset("images/rock-wren-andres-1-full.webp"),
+				"alt": "Rock Wren",
+				"caption": "Rock Wren",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/botteris-sparrow-andres-1-thumb.webp"),
+				"full": asset("images/botteris-sparrow-andres-1-full.webp"),
+				"alt": "Botteri's Sparrow",
+				"caption": "Botteri's Sparrow",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/guatemalan-flicker-andres-1-thumb.webp"),
+				"full": asset("images/guatemalan-flicker-andres-1-full.webp"),
+				"alt": "Guatemalan Flicker",
+				"caption": "Guatemalan Flicker",
+				"credit": "Andrés Ornelas"
 			}
 		],
 		"habitat": "Pine-oak, dry forest & wetland",
@@ -683,6 +896,73 @@ export const tourDetails: TourDetail[] = [
 				"full": asset("images/osprey-Y4LxML4DgKIOb7R0-full.webp"),
 				"alt": "Osprey",
 				"caption": "Osprey"
+			},
+			{
+				"thumb": asset("images/collared-trogon-andres-1-thumb.webp"),
+				"full": asset("images/collared-trogon-andres-1-full.webp"),
+				"alt": "Collared Trogon",
+				"caption": "Collared Trogon",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/brown-backed-solitaire-andres-1-thumb.webp"),
+				"full": asset("images/brown-backed-solitaire-andres-1-full.webp"),
+				"alt": "Brown-backed Solitaire",
+				"caption": "Brown-backed Solitaire",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/orange-billed-nightingale-thrush-andres-1-thumb.webp"),
+				"full": asset("images/orange-billed-nightingale-thrush-andres-1-full.webp"),
+				"alt": "Orange-billed Nightingale-Thrush",
+				"caption": "Orange-billed Nightingale-Thrush",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/azure-hooded-jay-w6Bqp2psIEeDOfzQ-thumb.webp"),
+				"full": asset("images/azure-hooded-jay-w6Bqp2psIEeDOfzQ-full.webp"),
+				"alt": "Azure-hooded Jay",
+				"caption": "Azure-hooded Jay",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/unicolored-jay-s7sJYdXMbsQy4iJO-thumb.webp"),
+				"full": asset("images/unicolored-jay-s7sJYdXMbsQy4iJO-full.webp"),
+				"alt": "Unicolored Jay",
+				"caption": "Unicolored Jay"
+			},
+			{
+				"thumb": asset("images/flame-colored-tanager-sergio-thumb.webp"),
+				"full": asset("images/flame-colored-tanager-sergio-full.webp"),
+				"alt": "Flame-colored Tanager",
+				"caption": "Flame-colored Tanager",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/sabes_aves_blue-throated_motmot-NFfUHZuU255VnhZE-thumb.webp"),
+				"full": asset("images/sabes_aves_blue-throated_motmot-NFfUHZuU255VnhZE-full.webp"),
+				"alt": "Blue-throated Motmot",
+				"caption": "Blue-throated Motmot"
+			},
+			{
+				"thumb": asset("images/rufous-browed-wren-3phBg9ChWPaz4qiV-thumb.webp"),
+				"full": asset("images/rufous-browed-wren-3phBg9ChWPaz4qiV-full.webp"),
+				"alt": "Rufous-browed Wren",
+				"caption": "Rufous-browed Wren"
+			},
+			{
+				"thumb": asset("images/northern-emerald-toucanet-andres-1-thumb.webp"),
+				"full": asset("images/northern-emerald-toucanet-andres-1-full.webp"),
+				"alt": "Northern Emerald-Toucanet",
+				"caption": "Northern Emerald-Toucanet",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/strong-billed-woodcreeper-andres-1-thumb.webp"),
+				"full": asset("images/strong-billed-woodcreeper-andres-1-full.webp"),
+				"alt": "Strong-billed Woodcreeper",
+				"caption": "Strong-billed Woodcreeper",
+				"credit": "Andrés Ornelas"
 			}
 		],
 		"habitat": "Pine-oak & cloud forest · lakes",
@@ -794,6 +1074,46 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Long-tailed Manakin",
 				"caption": "Long-tailed Manakin",
 				"credit": "Jaime Pérez"
+			},
+			{
+				"thumb": asset("images/west-mexican-chachalaca-andres-1-thumb.webp"),
+				"full": asset("images/west-mexican-chachalaca-andres-1-full.webp"),
+				"alt": "West Mexican Chachalaca",
+				"caption": "West Mexican Chachalaca",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/white-throated-magpie-jay-4ffUHK2dtXrFJStK-thumb.webp"),
+				"full": asset("images/white-throated-magpie-jay-4ffUHK2dtXrFJStK-full.webp"),
+				"alt": "White-throated Magpie-Jay",
+				"caption": "White-throated Magpie-Jay"
+			},
+			{
+				"thumb": asset("images/lesser-ground-cuckoo-sergio-thumb.webp"),
+				"full": asset("images/lesser-ground-cuckoo-sergio-full.webp"),
+				"alt": "Lesser Ground-Cuckoo",
+				"caption": "Lesser Ground-Cuckoo",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/yellow-winged-cacique-si9c5eXF04ZJMbgB-thumb.webp"),
+				"full": asset("images/yellow-winged-cacique-si9c5eXF04ZJMbgB-full.webp"),
+				"alt": "Yellow-winged Cacique",
+				"caption": "Yellow-winged Cacique",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/russet-crowned-motmot-AR0MD0JLlJi4JGXO-thumb.webp"),
+				"full": asset("images/russet-crowned-motmot-AR0MD0JLlJi4JGXO-full.webp"),
+				"alt": "Russet-crowned Motmot",
+				"caption": "Russet-crowned Motmot"
+			},
+			{
+				"thumb": asset("images/stripe-headed-sparrow-andres-1-thumb.webp"),
+				"full": asset("images/stripe-headed-sparrow-andres-1-full.webp"),
+				"alt": "Stripe-headed Sparrow",
+				"caption": "Stripe-headed Sparrow",
+				"credit": "Andrés Ornelas"
 			}
 		],
 		"habitat": "Sierra Madre · dry to humid forest",
@@ -973,6 +1293,26 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Nava's Wren",
 				"caption": "Nava's Wren",
 				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/garnet-throated-hummingbird-andres-1-thumb.webp"),
+				"full": asset("images/garnet-throated-hummingbird-andres-1-full.webp"),
+				"alt": "Garnet-throated Hummingbird",
+				"caption": "Garnet-throated Hummingbird",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/long-tailed-manakin-tqWbPcfxlxP9AoST-thumb.webp"),
+				"full": asset("images/long-tailed-manakin-tqWbPcfxlxP9AoST-full.webp"),
+				"alt": "Long-tailed Manakin",
+				"caption": "Long-tailed Manakin",
+				"credit": "Jaime Pérez"
+			},
+			{
+				"thumb": asset("images/white-throated-magpie-jay-4ffUHK2dtXrFJStK-thumb.webp"),
+				"full": asset("images/white-throated-magpie-jay-4ffUHK2dtXrFJStK-full.webp"),
+				"alt": "White-throated Magpie-Jay",
+				"caption": "White-throated Magpie-Jay"
 			}
 		],
 		"length": "3-4 days · A taste of everything",
@@ -1160,6 +1500,33 @@ export const tourDetails: TourDetail[] = [
 				"full": asset("images/resplendent-quetzal-mnlW0616OoTEDEj3-full.webp"),
 				"alt": "Resplendent Quetzal",
 				"caption": "Resplendent Quetzal"
+			},
+			{
+				"thumb": asset("images/garnet-throated-hummingbird-andres-2-thumb.webp"),
+				"full": asset("images/garnet-throated-hummingbird-andres-2-full.webp"),
+				"alt": "Garnet-throated Hummingbird",
+				"caption": "Garnet-throated Hummingbird",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/rufous-collared-robin-andres-1-thumb.webp"),
+				"full": asset("images/rufous-collared-robin-andres-1-full.webp"),
+				"alt": "Rufous-collared Robin",
+				"caption": "Rufous-collared Robin",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/sabes_aves_rivolis_hummingbird-4K4YnfKdpJWaTbqo-thumb.webp"),
+				"full": asset("images/sabes_aves_rivolis_hummingbird-4K4YnfKdpJWaTbqo-full.webp"),
+				"alt": "Rivoli's Hummingbird",
+				"caption": "Rivoli's Hummingbird"
+			},
+			{
+				"thumb": asset("images/rufous-and-white-wren-andres-1-thumb.webp"),
+				"full": asset("images/rufous-and-white-wren-andres-1-full.webp"),
+				"alt": "Rufous-and-white Wren",
+				"caption": "Rufous-and-white Wren",
+				"credit": "Andrés Ornelas"
 			}
 		],
 		"length": "4 days · Pacific slope to the volcano",
@@ -1274,6 +1641,94 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Black Hawk-Eagle",
 				"caption": "Black Hawk-Eagle",
 				"credit": "Juan Pérez"
+			},
+			{
+				"thumb": asset("images/purple-crowned-fairy-andres-1-thumb.webp"),
+				"full": asset("images/purple-crowned-fairy-andres-1-full.webp"),
+				"alt": "Purple-crowned Fairy",
+				"caption": "Purple-crowned Fairy",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/golden-hooded-tanager-andres-1-thumb.webp"),
+				"full": asset("images/golden-hooded-tanager-andres-1-full.webp"),
+				"alt": "Golden-hooded Tanager",
+				"caption": "Golden-hooded Tanager",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/king-vulture-andres-1-thumb.webp"),
+				"full": asset("images/king-vulture-andres-1-full.webp"),
+				"alt": "King Vulture",
+				"caption": "King Vulture",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/collared-aracari-photo_-jaime-pa-c-rez-AMq1q4LoPbF5nQvP-thumb.webp"),
+				"full": asset("images/collared-aracari-photo_-jaime-pa-c-rez-AMq1q4LoPbF5nQvP-full.webp"),
+				"alt": "Collared Aracari",
+				"caption": "Collared Aracari",
+				"credit": "Jaime Pérez"
+			},
+			{
+				"thumb": asset("images/black-headed-trogon-8fNX9TIpLIQYBb1q-thumb.webp"),
+				"full": asset("images/black-headed-trogon-8fNX9TIpLIQYBb1q-full.webp"),
+				"alt": "Black-headed Trogon",
+				"caption": "Black-headed Trogon",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/gartered-trogon-mP432bzGwoUoL9jv-thumb.webp"),
+				"full": asset("images/gartered-trogon-mP432bzGwoUoL9jv-full.webp"),
+				"alt": "Gartered Trogon",
+				"caption": "Gartered Trogon"
+			},
+			{
+				"thumb": asset("images/white-necked-jacobin-AQEeDwNj9zFG7X57-thumb.webp"),
+				"full": asset("images/white-necked-jacobin-AQEeDwNj9zFG7X57-full.webp"),
+				"alt": "White-necked Jacobin",
+				"caption": "White-necked Jacobin"
+			},
+			{
+				"thumb": asset("images/black-cheeked-woodpecker-andres-1-thumb.webp"),
+				"full": asset("images/black-cheeked-woodpecker-andres-1-full.webp"),
+				"alt": "Black-cheeked Woodpecker",
+				"caption": "Black-cheeked Woodpecker",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/long-billed-hermit-udoN9iLQ0FDb0kw7-thumb.webp"),
+				"full": asset("images/long-billed-hermit-udoN9iLQ0FDb0kw7-full.webp"),
+				"alt": "Long-billed Hermit",
+				"caption": "Long-billed Hermit",
+				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/1759259147499-YNqMPaEaERHeMOG8-thumb.webp"),
+				"full": asset("images/1759259147499-YNqMPaEaERHeMOG8-full.webp"),
+				"alt": "Red-capped Manakin",
+				"caption": "Red-capped Manakin"
+			},
+			{
+				"thumb": asset("images/rufous-tailed-jacamar-andres-1-thumb.webp"),
+				"full": asset("images/rufous-tailed-jacamar-andres-1-full.webp"),
+				"alt": "Rufous-tailed Jacamar",
+				"caption": "Rufous-tailed Jacamar",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/montezuma-oropendola-andres-1-thumb.webp"),
+				"full": asset("images/montezuma-oropendola-andres-1-full.webp"),
+				"alt": "Montezuma Oropendola",
+				"caption": "Montezuma Oropendola",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/red-legged-honeycreeper-andres-2-thumb.webp"),
+				"full": asset("images/red-legged-honeycreeper-andres-2-full.webp"),
+				"alt": "Red-legged Honeycreeper",
+				"caption": "Red-legged Honeycreeper",
+				"credit": "Andrés Ornelas"
 			}
 		],
 		"length": "4 days · Jungle, rivers and Maya ruins",
@@ -1480,6 +1935,50 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Rose-bellied Bunting",
 				"caption": "Rose-bellied Bunting",
 				"credit": "Sergio Gómez Villaverde"
+			},
+			{
+				"thumb": asset("images/slender-sheartail-andres-1-thumb.webp"),
+				"full": asset("images/slender-sheartail-andres-1-full.webp"),
+				"alt": "Slender Sheartail",
+				"caption": "Slender Sheartail",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/garnet-throated-hummingbird-andres-1-thumb.webp"),
+				"full": asset("images/garnet-throated-hummingbird-andres-1-full.webp"),
+				"alt": "Garnet-throated Hummingbird",
+				"caption": "Garnet-throated Hummingbird",
+				"credit": "Andrés Ornelas"
+			},
+			{
+				"thumb": asset("images/horned-guan-mv02ExGWQJC0k2xv-thumb.webp"),
+				"full": asset("images/horned-guan-mv02ExGWQJC0k2xv-full.webp"),
+				"alt": "Horned Guan",
+				"caption": "Horned Guan"
+			},
+			{
+				"thumb": asset("images/resplendent-quetzal-mnlW0616OoTEDEj3-thumb.webp"),
+				"full": asset("images/resplendent-quetzal-mnlW0616OoTEDEj3-full.webp"),
+				"alt": "Resplendent Quetzal",
+				"caption": "Resplendent Quetzal"
+			},
+			{
+				"thumb": asset("images/wine-throated-hummingbird-1KaFhnbxIE9aAt0U-thumb.webp"),
+				"full": asset("images/wine-throated-hummingbird-1KaFhnbxIE9aAt0U-full.webp"),
+				"alt": "Wine-throated Hummingbird",
+				"caption": "Wine-throated Hummingbird"
+			},
+			{
+				"thumb": asset("images/sabes_aves_blue-throated_motmot-NFfUHZuU255VnhZE-thumb.webp"),
+				"full": asset("images/sabes_aves_blue-throated_motmot-NFfUHZuU255VnhZE-full.webp"),
+				"alt": "Blue-throated Motmot",
+				"caption": "Blue-throated Motmot"
+			},
+			{
+				"thumb": asset("images/unicolored-jay-s7sJYdXMbsQy4iJO-thumb.webp"),
+				"full": asset("images/unicolored-jay-s7sJYdXMbsQy4iJO-full.webp"),
+				"alt": "Unicolored Jay",
+				"caption": "Unicolored Jay"
 			}
 		],
 		"length": "9–10 days · The complete sweep, highlands to volcano",
