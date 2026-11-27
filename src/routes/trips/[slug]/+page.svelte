@@ -149,6 +149,16 @@
 					<p class="note">{tour.draftNote}</p>
 				{/if}
 
+				<!--
+					The itinerary sits below the headline birds and the gallery, a long
+					way down on a phone, and readers were missing it.
+				-->
+				{#if tour.days.length}
+					<a class="to-itin" href="#itinerary">
+						See the day-by-day itinerary <span aria-hidden="true">↓</span>
+					</a>
+				{/if}
+
 				{#if tour.headlineBirds.length}
 					<section class="headline">
 						<div class="hl-label">Headline birds</div>
@@ -179,7 +189,7 @@
 			{/if}
 
 			{#if tour.kind === 'multi-day' && tour.days.length}
-				<section class="block">
+				<section class="block" id="itinerary">
 					<h2>Day by day</h2>
 					<ol class="itin">
 						{#each tour.days as day (day.label)}
@@ -592,6 +602,31 @@
 		font-size: 14px;
 		color: var(--stone);
 		margin-bottom: 1rem;
+	}
+
+	.to-itin {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0.2rem 0 0.4rem;
+		padding: 0.6rem 1rem;
+		border: 1px solid var(--phwa);
+		border-radius: 3px;
+		font-weight: 700;
+		font-size: 15px;
+		color: var(--phwa);
+		text-decoration: none;
+		transition:
+			background 0.18s,
+			color 0.18s;
+	}
+	.to-itin:hover {
+		background: var(--phwa);
+		color: #fff;
+	}
+	.to-itin:focus-visible {
+		outline: 2px solid var(--canopy);
+		outline-offset: 2px;
 	}
 
 	.headline {
