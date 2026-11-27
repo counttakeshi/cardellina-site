@@ -70,7 +70,7 @@
 				<h2>Want a trip like one of these?</h2>
 				<p>Tell us which of them appeals, or which birds you're after, and we'll build it.</p>
 			</div>
-			<a class="btn" href="{base}/trips#personalised">Build your own →</a>
+			<a class="btn" href="{base}/plan">Plan a trip →</a>
 		</div>
 	</div>
 </section>
@@ -84,9 +84,9 @@
 		background:
 			linear-gradient(
 				180deg,
-				rgba(22, 36, 31, 0.35) 0%,
-				rgba(22, 36, 31, 0.3) 40%,
-				rgba(22, 36, 31, 0.9) 100%
+				rgba(38, 48, 58, 0.35) 0%,
+				rgba(38, 48, 58, 0.3) 40%,
+				rgba(38, 48, 58, 0.9) 100%
 			),
 			var(--hero-img) center 45%/cover no-repeat;
 		background-color: var(--ink);
@@ -149,7 +149,7 @@
 	.card:hover {
 		border-color: var(--canopy);
 		transform: translateY(-3px);
-		box-shadow: 0 12px 30px rgba(22, 36, 31, 0.08);
+		box-shadow: 0 12px 30px rgba(38, 48, 58, 0.08);
 	}
 	.c-img {
 		aspect-ratio: 16/10;
@@ -177,7 +177,7 @@
 		gap: 0.7rem;
 		flex-wrap: wrap;
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--stone);

@@ -67,7 +67,13 @@
 />
 
 <header class="hero">
-	<img class="hero-img" src={report.hero} {...imageAttrs(report.hero)} alt={report.heroAlt} />
+	<img
+		class="hero-img"
+		src={report.hero}
+		{...imageAttrs(report.hero)}
+		alt={report.heroAlt}
+		style:object-position={report.heroPosition ?? '50% 40%'}
+	/>
 	<div class="hero-shade"></div>
 	<div class="wrap hero-inner">
 		<p class="kicker">Trip report · {report.dates}</p>
@@ -97,7 +103,7 @@
 				Every one of these started as an enquiry much like yours. Tell us how long you have and
 				what you'd like to see.
 			</p>
-			<a class="btn" href="{base}/trips#personalised">Build your own trip →</a>
+			<a class="btn" href="{base}/plan">Plan a trip →</a>
 		</div>
 
 		<RelatedLinks heading="The tour behind this report" links={toursForReport(report.slug, base)} />
@@ -146,9 +152,9 @@
 		inset: 0;
 		background: linear-gradient(
 			180deg,
-			rgba(22, 36, 31, 0.25) 0%,
-			rgba(22, 36, 31, 0.35) 40%,
-			rgba(22, 36, 31, 0.92) 100%
+			rgba(38, 48, 58, 0.25) 0%,
+			rgba(38, 48, 58, 0.35) 40%,
+			rgba(38, 48, 58, 0.92) 100%
 		);
 	}
 	.hero-inner {
@@ -159,7 +165,7 @@
 	}
 	.kicker {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: rgba(255, 255, 255, 0.75);
@@ -189,7 +195,7 @@
 	.back {
 		display: inline-block;
 		font-family: var(--mono);
-		font-size: 11.5px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		color: var(--stone);
 		text-decoration: none;
@@ -204,7 +210,7 @@
 	}
 	.published {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		color: var(--lichen);
 		padding-bottom: 1.4rem;
@@ -247,7 +253,7 @@
 	.report :global(a) {
 		color: var(--canopy);
 		text-decoration: none;
-		border-bottom: 1px solid rgba(47, 74, 60, 0.35);
+		border-bottom: 1px solid rgba(74, 104, 132, 0.35);
 	}
 	.report :global(a:hover) {
 		color: var(--phwa);
@@ -282,7 +288,7 @@
 	}
 	.report :global(.cap) {
 		font-family: var(--mono);
-		font-size: 11.5px;
+		font-size: 13px;
 		line-height: 1.6;
 		letter-spacing: 0.02em;
 		color: var(--lichen);
@@ -307,7 +313,7 @@
 	.report :global(th) {
 		text-align: left;
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -359,7 +365,7 @@
 	}
 	.more-lbl {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -392,7 +398,7 @@
 	}
 	.m-sub {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		color: var(--stone);
 		white-space: nowrap;
 	}

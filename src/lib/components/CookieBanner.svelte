@@ -55,7 +55,7 @@
 		background: var(--white);
 		border: 1px solid var(--rule);
 		border-radius: 8px;
-		box-shadow: 0 6px 28px rgba(22, 36, 31, 0.16);
+		box-shadow: 0 6px 28px rgba(38, 48, 58, 0.16);
 		padding: 1.1rem 1.25rem;
 		display: flex;
 		align-items: center;

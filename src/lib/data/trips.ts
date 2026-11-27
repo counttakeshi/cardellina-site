@@ -31,6 +31,16 @@ export interface MultiDayTrip {
 	birds: string[];
 	days: string;
 	image: string;
+	/** One line on what else the route shows you, besides birds. */
+	beyond: string;
+	/** Map sites in the order the itinerary visits them (ids from sites.ts), for the route map. */
+	stops: string[];
+	/**
+	 * Group total for 1–2 people, as on the day tours. Left unset on purpose:
+	 * Ben is keeping route prices off the site until he has sorted them
+	 * (27 Nov 2026). Unset shows no price at all on the card.
+	 */
+	priceMxn?: number;
 	/** True when the live card offers a downloadable sample itinerary. */
 	sampleItinerary?: boolean;
 }
@@ -52,7 +62,7 @@ export const dayTours: DayTour[] = [
 			'Black-capped Swallow'
 		],
 		priceMxn: 4300,
-		party: '1–2 people · ~5–6 hours birding',
+		party: '1–2 people',
 		image: dayImg('sabes_aves_pink-headed_warbler-A0xjy2JlD8TLpRLX.jpg')
 	},
 	{
@@ -71,7 +81,7 @@ export const dayTours: DayTour[] = [
 			'Black-cheeked Woodpecker'
 		],
 		priceMxn: 5800,
-		party: '1–2 people · ~5–6 hours birding',
+		party: '1–2 people',
 		image: dayImg('palenq-Yle4qa7Q10t5Q9gk.jpg')
 	},
 	{
@@ -89,7 +99,7 @@ export const dayTours: DayTour[] = [
 			'Bar-winged Oriole'
 		],
 		priceMxn: 5800,
-		party: '1–2 people · ~5–6 hours birding',
+		party: '1–2 people',
 		note: 'Not available on Tuesdays',
 		image: dayImg('sabes_aves_canon_del_sumidero-mePJl0M91pTLG4Ja.JPG')
 	},
@@ -108,7 +118,7 @@ export const dayTours: DayTour[] = [
 			'White-faced Ground Sparrow'
 		],
 		priceMxn: 6200,
-		party: '1–2 people · ~5–6 hours birding',
+		party: '1–2 people',
 		image: dayImg('tenam-puente-m6Ljg0VxNXhzeewd.jpg')
 	},
 	{
@@ -127,7 +137,7 @@ export const dayTours: DayTour[] = [
 			'Barred Parakeet'
 		],
 		priceMxn: 7000,
-		party: '1–2 people · ~5–6 hours birding',
+		party: '1–2 people',
 		note: 'Entrances and transport from Comitán included',
 		image: dayImg('resplendent-quetzal-mnlW0616OoTEDEj3.jpg')
 	},
@@ -148,7 +158,7 @@ export const dayTours: DayTour[] = [
 			'Great Swallow-tailed Swift'
 		],
 		priceMxn: 7500,
-		party: '1–2 people · ~5–6 hours birding',
+		party: '1–2 people',
 		note: 'Transport and entrances included',
 		image: dayImg('5a00c77407956732f80e74b002410be9-mk3qQ8RrkvuyPp7o.jpg')
 	}
@@ -157,6 +167,8 @@ export const dayTours: DayTour[] = [
 export const multiDayTrips: MultiDayTrip[] = [
 	{
 		slug: 'chiapas-highlights',
+		stops: ['sancris', 'montebello', 'sumidero', 'ocote', 'sepultura'],
+		beyond: "San Cristóbal's old town, the Montebello lakes on the Guatemalan border, and the view down into Sumidero Canyon.",
 		name: 'Chiapas Highlights',
 		theme: 'A taste of everything',
 		summary:
@@ -175,6 +187,8 @@ export const multiDayTrips: MultiDayTrip[] = [
 	},
 	{
 		slug: 'volcano-endemics',
+		stops: ['piedra', 'chiquihuite', 'tacana', 'union'],
+		beyond: "Coffee country around Unión Juárez, and a night in a mountain cabin above 3,000 m on Tacaná.",
 		name: 'Volcano Endemics',
 		theme: 'Highlands to the Tacaná foothills',
 		summary:
@@ -193,6 +207,8 @@ export const multiDayTrips: MultiDayTrip[] = [
 	},
 	{
 		slug: 'lowland-jungles',
+		stops: ['palenque', 'bonampak', 'yaxchilan', 'naha'],
+		beyond: "The ruins of Palenque, the painted murals at Bonampak, and Yaxchilán by boat on the Usumacinta.",
 		name: 'Lowland Jungles',
 		theme: 'Jungle, ruins and rivers',
 		summary:
@@ -211,6 +227,8 @@ export const multiDayTrips: MultiDayTrip[] = [
 	},
 	{
 		slug: 'full-endemics',
+		stops: ['sancris', 'montebello', 'comitan', 'ocote', 'sepultura', 'castano', 'chiquihuite', 'tacana', 'union'],
+		beyond: "San Cristóbal, the Maya site at Tenam Puente, the Montebello lakes and the slopes of Tacaná.",
 		name: 'Full Endemics',
 		theme: 'A wide sweep of Chiapas endemics',
 		summary:

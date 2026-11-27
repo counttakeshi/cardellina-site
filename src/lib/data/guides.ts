@@ -203,6 +203,14 @@ export const guideValues = [
 	{
 		title: 'Built around you',
 		body: "Beginner or hardened lister, we shape each trip to your pace, your interests and your targets, and keep you comfortable and well fed while we're at it."
+	},
+	{
+		title: 'Always scouting',
+		body: 'We are constantly scouting, so you see birds few visitors reach.'
+	},
+	{
+		title: 'Workshops for local people',
+		body: 'Free birding workshops where we can, to encourage local interest in conservation.'
 	}
 ];
 

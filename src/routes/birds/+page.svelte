@@ -20,6 +20,8 @@
 	import { imageAttrs } from '$lib/imageSize';
 	import { accounts } from '$lib/data/accounts';
 	import { liveMarkdownAccountSlugs } from '$lib/content';
+	import SiteMap from '$lib/components/SiteMap.svelte';
+	import { storedTargets, saveTargets, planLink } from '$lib/targets';
 
 	/**
 	 * Which birds have an account to link to, derived rather than flagged.
@@ -35,6 +37,22 @@
 	const seo = fixedSeo('/birds');
 
 	let query = $state('');
+
+	/**
+	 * The visitor's target list. A list-holder arrives knowing what they want;
+	 * ticking it here, seeing where those birds are, and carrying the list
+	 * into the planner replaces typing fifteen names into a box.
+	 */
+	let myList = $state<string[]>([]);
+	let showWhere = $state(false);
+	$effect(() => {
+		myList = storedTargets();
+	});
+	function toggleListed(name: string) {
+		myList = myList.includes(name) ? myList.filter((n) => n !== name) : [...myList, name];
+		saveTargets(myList);
+		if (!myList.length) showWhere = false;
+	}
 	let activeTiers = $state<TierGroupCode[]>([]);
 	/** Mobile only: the filters collapse so the sticky bar stays one row tall. */
 	let filtersOpen = $state(false);
@@ -127,9 +145,8 @@
 	<!-- The count does the telling. The filters and the search box are visible
 	     directly below, so describing them was explaining the furniture. -->
 	<p class="intro">
-		{species.length} endemics, near-endemics and specialities, with habitat and elevation. Not the
-		full state list —
-		<a href="https://ebird.org/region/MX-CHP" target="_blank" rel="noopener">eBird</a> has that.
+		{species.length} endemics, near-endemics and specialities, with habitat and elevation. For an exhaustive list of birds in the state, visit the eBird page
+		<a href="https://ebird.org/region/MX-CHP" target="_blank" rel="noopener">here</a>.
 	</p>
 </div>
 
@@ -186,6 +203,11 @@
 </div>
 
 <div class="wrap library">
+	{#if showWhere && myList.length}
+		<div class="where" id="where">
+			<SiteMap focusBirds={myList} />
+		</div>
+	{/if}
 	{#each grouped as group (group.family)}
 		<h3 class="fam">{group.family}</h3>
 		<div class="fam-list">
@@ -207,6 +229,15 @@
 					</div>
 
 					<span class="right">
+						<button
+							class="tick"
+							class:on={myList.includes(bird.commonName)}
+							aria-pressed={myList.includes(bird.commonName)}
+							aria-label="{myList.includes(bird.commonName) ? 'Remove' : 'Add'} {bird.commonName} {myList.includes(bird.commonName) ? 'from' : 'to'} your list"
+							onclick={() => toggleListed(bird.commonName)}
+						>
+							{myList.includes(bird.commonName) ? '✓ On my list' : '+ My list'}
+						</button>
 						{#if pics.length}
 							<button
 								class="mbtn"
@@ -279,9 +310,86 @@
 	</div>
 </div>
 
+{#if myList.length}
+	<div class="listbar" role="region" aria-label="Your target list">
+		<div class="wrap lb-inner">
+			<span class="lb-count"><b>{myList.length}</b> bird{myList.length === 1 ? '' : 's'} on your list</span>
+			<button class="lb-where" onclick={() => { showWhere = !showWhere; if (showWhere) requestAnimationFrame(() => document.getElementById('where')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}>
+				{showWhere ? 'Hide the map' : 'Where to find them'}
+			</button>
+			<a class="lb-plan" href={planLink(base, myList)}>Plan a trip around these →</a>
+		</div>
+	</div>
+{/if}
+
 <Lightbox photos={lightboxPhotos} bind:index={lightboxIndex} />
 
 <style>
+	.tick {
+		font: inherit;
+		font-size: 13px;
+		font-weight: 700;
+		color: var(--canopy);
+		background: var(--white);
+		border: 1px solid var(--rule);
+		border-radius: 999px;
+		padding: 4px 11px;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+	.tick:hover {
+		border-color: var(--phwa);
+	}
+	.tick.on {
+		background: var(--phwa);
+		border-color: var(--phwa);
+		color: #fff;
+	}
+	.where {
+		margin: 0 0 2.4rem;
+		scroll-margin-top: calc(var(--header-h) + 1rem);
+	}
+	.listbar {
+		position: sticky;
+		bottom: 0;
+		z-index: 20;
+		background: var(--ink);
+		color: #fff;
+		padding-bottom: env(safe-area-inset-bottom, 0px);
+	}
+	.lb-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1.2rem;
+		padding-block: 0.9rem;
+	}
+	.lb-count {
+		font-size: 15px;
+		margin-right: auto;
+	}
+	.lb-where {
+		font: inherit;
+		font-size: 15px;
+		color: #fff;
+		background: none;
+		border: 1px solid rgba(255, 255, 255, 0.4);
+		border-radius: 3px;
+		padding: 0.55rem 1rem;
+		cursor: pointer;
+	}
+	.lb-plan {
+		font-size: 15px;
+		font-weight: 700;
+		color: #fff;
+		background: var(--phwa);
+		border-radius: 3px;
+		padding: 0.6rem 1.1rem;
+		text-decoration: none;
+	}
+	.lb-plan:hover {
+		background: #a92a43;
+	}
 	.wrap {
 		max-width: 960px;
 	}
@@ -345,7 +453,7 @@
 	}
 	.chips .lbl {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -354,7 +462,7 @@
 	}
 	.chip {
 		font-family: var(--body);
-		font-size: 12px;
+		font-size: 13px;
 		padding: 6px 11px;
 		border: 1px solid var(--rule);
 		background: var(--white);
@@ -368,7 +476,7 @@
 	}
 	.chip.tchip {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		color: var(--stone);
 	}
 	.chip[aria-pressed='true'] {
@@ -470,7 +578,7 @@
 		color: var(--phwa);
 		cursor: pointer;
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		white-space: nowrap;
 		transition:
@@ -494,13 +602,13 @@
 	}
 	.bs {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-style: italic;
 		color: var(--stone);
 	}
 	.tier {
 		font-family: var(--mono);
-		font-size: 9px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.06em;
 		padding: 2px 5px;
@@ -520,8 +628,8 @@
 	}
 	.t-nca {
 		color: var(--canopy);
-		border-color: rgba(47, 74, 60, 0.35);
-		background: rgba(47, 74, 60, 0.06);
+		border-color: rgba(74, 104, 132, 0.35);
+		background: rgba(74, 104, 132, 0.06);
 	}
 	.noresult {
 		padding: 2rem 0;
@@ -568,7 +676,7 @@
 		right: 6px;
 		bottom: 6px;
 		font-family: var(--mono);
-		font-size: 9.5px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		color: #fff;
 		background: rgba(12, 20, 17, 0.6);
@@ -583,7 +691,7 @@
 	}
 	.photo-panel figcaption {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		color: var(--stone);
 		margin-top: 5px;
 		letter-spacing: 0.02em;
@@ -600,7 +708,7 @@
 		gap: 5px;
 		margin-top: 0.7rem;
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -684,7 +792,7 @@
 			margin-top: 0.6rem;
 			padding: 6px 11px;
 			font-family: var(--mono);
-			font-size: 11px;
+			font-size: 13px;
 			letter-spacing: 0.05em;
 			text-transform: uppercase;
 			color: var(--canopy);
@@ -703,7 +811,7 @@
 			border-radius: 999px;
 			background: var(--phwa);
 			color: #fff;
-			font-size: 10px;
+			font-size: 13px;
 		}
 		.ft-caret {
 			transition: transform 0.15s ease;

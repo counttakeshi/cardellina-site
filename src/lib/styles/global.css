@@ -20,46 +20,53 @@
  * Regenerate with scripts/fetch-fonts.py if a weight is ever added.
  */
 @font-face {
-	font-family: 'Newsreader';
-	font-style: normal;
-	font-weight: 300;
-	font-display: swap;
-	src: url('../fonts/newsreader-300.woff2') format('woff2');
-}
-@font-face {
-	font-family: 'Newsreader';
+	font-family: 'Zilla Slab';
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url('../fonts/newsreader-400.woff2') format('woff2');
+	src: url('../fonts/zilla-slab-400.woff2') format('woff2');
 }
 @font-face {
-	font-family: 'Newsreader';
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url('../fonts/newsreader-500.woff2') format('woff2');
-}
-@font-face {
-	font-family: 'Newsreader';
+	font-family: 'Zilla Slab';
 	font-style: italic;
 	font-weight: 400;
 	font-display: swap;
-	src: url('../fonts/newsreader-400italic.woff2') format('woff2');
+	src: url('../fonts/zilla-slab-400italic.woff2') format('woff2');
 }
 @font-face {
-	font-family: 'Lato';
+	font-family: 'Zilla Slab';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('../fonts/zilla-slab-500.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Zilla Slab';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('../fonts/zilla-slab-600.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Source Sans 3';
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url('../fonts/lato-400.woff2') format('woff2');
+	src: url('../fonts/source-sans-3-400.woff2') format('woff2');
 }
 @font-face {
-	font-family: 'Lato';
+	font-family: 'Source Sans 3';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('../fonts/source-sans-3-600.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Source Sans 3';
 	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: url('../fonts/lato-700.woff2') format('woff2');
+	src: url('../fonts/source-sans-3-700.woff2') format('woff2');
 }
 @font-face {
 	font-family: 'JetBrains Mono';
@@ -99,22 +106,6 @@
  * character noticeably.
  */
 @font-face {
-	font-family: 'Newsreader Fallback';
-	src: local('Georgia');
-	size-adjust: 93.82%;
-	ascent-override: 78.35%;
-	descent-override: 28.24%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Lato Fallback';
-	src: local('Arial');
-	size-adjust: 101.29%;
-	ascent-override: 97.44%;
-	descent-override: 21.02%;
-	line-gap-override: 0%;
-}
-@font-face {
 	font-family: 'JetBrains Mono Fallback';
 	src: local('Courier New');
 	size-adjust: 99.98%;
@@ -123,26 +114,23 @@
 	line-gap-override: 0%;
 }
 
-/* Design tokens ported verbatim from the live cardellina.com build. */
+/* Design tokens. The "field guide" look chosen on 27 Nov 2026, taken from the
+   logo: steel blue, brick red and the Pink-headed Warbler's rose, on white,
+   with a slab serif for headings. It replaced cream paper and forest green. */
 :root {
-	--ink: #16241f; /* cloud-forest shade, near-black green */
-	--canopy: #2f4a3c; /* deep canopy */
-	--moss: #7a8c7f; /* muted foliage — secondary text on dark. Lightened from
-	   #5a7060, which put the 11px stat labels at 3.0:1 against --ink. */
-	--stone: #6b736e; /* secondary text on light. Three points darker than
-	   #6e7671, which sat just under 4.5:1 on --paper. */
-	--mist: #e4e8e1; /* the fog */
-	--paper: #f8f7f3; /* page */
+	--ink: #26303a; /* near-black slate, for text and dark bands */
+	--canopy: #4a6884; /* the logo's steel blue */
+	--moss: #a4b3c1; /* secondary text on dark */
+	--stone: #5c6570; /* secondary text on light */
+	--mist: #f5eef0; /* pale rose-grey, for alternate bands */
+	--paper: #ffffff; /* page */
 	--white: #ffffff;
-	--phwa: #c93c66; /* Pink-headed Warbler — the logo bird. Darkened from
-	   #d6446f: the eyebrows set in it, and the white text on the buttons filled
-	   with it, both sat at 4.27:1. One shift fixes text on pink and pink on
-	   white at once. */
-	--lichen: #a8762f; /* endemic flag */
-	--rule: #d9ddd5;
+	--phwa: #c8344f; /* buttons and links: the logo's rose-red */
+	--lichen: #b8231a; /* the logo's brick red */
+	--rule: #e6dfe2;
 
-	--display: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
-	--body: 'Lato', 'Lato Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--display: 'Zilla Slab', Georgia, serif;
+	--body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 	--mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, Menlo, monospace;
 
 	/* Height of the sticky site header. Anything else that sticks (the bird
@@ -194,6 +182,15 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
+/* Browsers give buttons and form fields their own system font. Without this,
+   every chip and choice button on the site fell back to Arial. */
+button,
+input,
+select,
+textarea {
+	font-family: inherit;
+}
+
 a {
 	color: inherit;
 }
@@ -232,7 +229,7 @@ img {
 
 .eyebrow {
 	font-family: var(--mono);
-	font-size: 11px;
+	font-size: 13px;
 	font-weight: 500;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -289,7 +286,7 @@ section {
 }
 
 .btn-primary:hover {
-	background: #bf3a61;
+	background: #a92a43;
 }
 
 .btn-ghost {
@@ -328,7 +325,7 @@ section {
 
 .flag {
 	font-family: var(--mono);
-	font-size: 9px;
+	font-size: 13px;
 	font-weight: 500;
 	letter-spacing: 0.07em;
 	padding: 2px 5px;
@@ -348,3 +345,4 @@ section {
 	border-color: rgba(229, 188, 126, 0.45);
 	background: rgba(168, 118, 47, 0.25);
 }
+

@@ -6,7 +6,8 @@
 	import { crumbsFor } from '$lib/breadcrumbs';
 	import { breadcrumbJsonLd, tourJsonLd } from '$lib/jsonld';
 	import { SITE_ORIGIN, whatsappLink } from '$lib/config';
-	import { dayTours } from '$lib/data/trips';
+	import { dayTours, multiDayTrips } from '$lib/data/trips';
+	import RouteMap from '$lib/components/RouteMap.svelte';
 	import { hitRatesFor } from '$lib/data/hitRates';
 	import { contentFor } from '$lib/content';
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
@@ -29,6 +30,7 @@
 	const dayTour = $derived(
 		tour.kind === 'day' ? dayTours.find((t) => t.slug === tour.slug) : undefined
 	);
+	const routeStops = $derived(multiDayTrips.find((t) => t.slug === tour.slug)?.stops ?? []);
 	const tourUrl = $derived(`${SITE_ORIGIN}/trips/${tour.slug}`);
 
 	// D4, D7, D8. Every one of these renders nothing until it is filled.
@@ -191,6 +193,13 @@
 			{#if tour.kind === 'multi-day' && tour.days.length}
 				<section class="block" id="itinerary">
 					<h2>Day by day</h2>
+					{#if routeStops.length}
+						<!-- On phones the side card falls to the foot of the page, so the
+						     route map shows here instead. -->
+						<div class="route-inline">
+							<RouteMap stops={routeStops} label="Route map" />
+						</div>
+					{/if}
 					<ol class="itin">
 						{#each tour.days as day (day.label)}
 							<li class="day">
@@ -222,6 +231,11 @@
 		</div>
 
 		<aside class="card">
+			{#if routeStops.length}
+				<div class="route-map">
+					<RouteMap stops={routeStops} label="Route map" />
+				</div>
+			{/if}
 			{#if tour.facts.length}
 				<table>
 					<tbody>
@@ -236,7 +250,11 @@
 			{/if}
 			{#if dayTour}<p class="price-note">{PRICE_NOTE}</p>{/if}
 			<a class="book" href="{base}/contact?tour={tour.slug}">
-				{tour.kind === 'day' ? 'Book this tour' : 'Enquire about this trip'}
+				{tour.kind === 'day'
+					? 'Request a date'
+					: departures.length
+						? 'Reserve a place'
+						: 'Ask about dates'}
 			</a>
 			<!--
 				C9. The enquiry form is a page away and asks for a name and an address
@@ -379,7 +397,7 @@
 	}
 	.x-block h2 {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -398,7 +416,7 @@
 	.x-dep th {
 		text-align: left;
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -449,7 +467,7 @@
 	}
 	.r-n {
 		font-family: var(--mono);
-		font-size: 12px;
+		font-size: 13px;
 		color: var(--stone);
 	}
 	.x-prose :global(h2) {
@@ -478,7 +496,7 @@
 	}
 	.x-review figcaption {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		color: var(--stone);
 	}
@@ -511,9 +529,9 @@
 		inset: 0;
 		background: linear-gradient(
 			180deg,
-			rgba(22, 36, 31, 0.25) 0%,
-			rgba(22, 36, 31, 0.3) 40%,
-			rgba(22, 36, 31, 0.9) 100%
+			rgba(38, 48, 58, 0.25) 0%,
+			rgba(38, 48, 58, 0.3) 40%,
+			rgba(38, 48, 58, 0.9) 100%
 		);
 	}
 	.hero-inner {
@@ -524,7 +542,7 @@
 	}
 	.kicker {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: rgba(255, 255, 255, 0.75);
@@ -553,7 +571,7 @@
 	.back {
 		display: inline-block;
 		font-family: var(--mono);
-		font-size: 11.5px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		color: var(--stone);
 		text-decoration: none;
@@ -604,6 +622,14 @@
 		margin-bottom: 1rem;
 	}
 
+	.route-inline {
+		display: none;
+	}
+	.route-map {
+		margin-bottom: 1.2rem;
+		padding-bottom: 1.1rem;
+		border-bottom: 1px solid var(--rule);
+	}
 	.to-itin {
 		display: inline-flex;
 		align-items: center;
@@ -637,7 +663,7 @@
 	.headline .hl-label,
 	.day-birds .hl-label {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -692,7 +718,7 @@
 	}
 	.gallery figcaption {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		color: var(--stone);
 		margin-top: 5px;
 		line-height: 1.4;
@@ -713,7 +739,7 @@
 	.day-n span {
 		display: inline-block;
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--canopy);
@@ -736,7 +762,7 @@
 	}
 	.stay {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		color: var(--lichen) !important;
 		margin: 0 !important;
@@ -766,7 +792,7 @@
 	}
 	.card td:first-child {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -775,11 +801,11 @@
 	}
 	.card :global(.muted) {
 		color: var(--stone);
-		font-size: 12.5px;
+		font-size: 13px;
 	}
 	.price-note {
 		color: var(--stone);
-		font-size: 12.5px;
+		font-size: 13px;
 		line-height: 1.45;
 		margin: 0 0 1.2rem;
 	}
@@ -829,7 +855,7 @@
 	}
 
 	.book:hover {
-		background: #bf3a61;
+		background: #a92a43;
 	}
 
 	@media (max-width: 900px) {
@@ -839,6 +865,14 @@
 		}
 		.card {
 			position: static;
+		}
+		.route-inline {
+			display: block;
+			max-width: 420px;
+			margin-bottom: 1.6rem;
+		}
+		.card .route-map {
+			display: none;
 		}
 	}
 	@media (max-width: 560px) {

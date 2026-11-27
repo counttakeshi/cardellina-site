@@ -74,7 +74,7 @@ export const faq: FaqEntry[] = [
 		a: [
 			'No. They are sample routes showing the kind of trip we run. We can tailor the days, the sites and the pace, including where you overnight.'
 		],
-		link: { label: 'Build your own trip', href: '/trips#personalised' }
+		link: { label: 'Plan a trip', href: '/plan' }
 	},
 	{
 		q: 'How does booking work?',

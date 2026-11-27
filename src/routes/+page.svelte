@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { asset } from '$lib/ledger';
 	import { base } from '$app/paths';
-	import { headliners, tripTeasers, guides, warblers, reviews, principles } from '$lib/data/home';
+	import { GOOGLE_REVIEW_COUNT } from '$lib/config';
+	import { headliners, tripTeasers, guides, reviews } from '$lib/data/home';
 	import { multiDayTrips } from '$lib/data/trips';
 	import { allGuideLanguages } from '$lib/data/guides';
 	import { websiteJsonLd, organisationJsonLd } from '$lib/jsonld';
@@ -49,6 +50,7 @@
 	<link rel="preload" as="image" href={HERO_IMG} fetchpriority="high" />
 </svelte:head>
 
+
 <!-- ═══ HERO ═══ -->
 <header class="hero" style="--hero-img: url('{HERO_IMG}')">
 	<div class="wrap hero-inner">
@@ -62,33 +64,39 @@
 			<a href="{base}/plan" class="btn btn-primary">Plan your trip</a>
 			<a href="{base}/birds" class="btn btn-ghost">Explore the birds</a>
 			<a class="hero-rating" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
-				<span class="stars">★★★★★</span> <b>5.0</b> · 51 Google reviews
+				<span class="stars">★★★★★</span> <b>5.0</b> · {GOOGLE_REVIEW_COUNT} Google reviews
 			</a>
 		</div>
 	</div>
 </header>
 
-<!-- ═══ STATS ═══ -->
-<section class="stats" aria-label="Chiapas by the numbers">
+<!-- ═══ TRIPS ═══ -->
+<!--
+	Straight under the hero, so the three ways to bird with us come first. In
+	Clarity, half of phone visitors had gone before this section when it sat
+	below the case for Chiapas.
+-->
+<section class="trips" id="trips">
 	<div class="wrap">
-		<div class="stats-grid">
-			<div class="stat">
-				<div class="n">~700</div>
-				<div class="l">Species recorded<br />in the state</div>
-			</div>
-			<div class="stat">
-				<div class="n">40+</div>
-				<div class="l">Endemics &amp;<br />near-endemics</div>
-			</div>
-			<div class="stat">
-				<div class="n">0–4,060m</div>
-				<div class="l">Sea level to the<br />summit of Tacaná</div>
-			</div>
-			<div class="stat">
-				<div class="n">6</div>
-				<div class="l">Major habitats, coast<br />to cloud forest</div>
-			</div>
+		<div class="trip-grid">
+			{#each tripTeasers as card (card.title)}
+				<a class="trip-card" href={base + card.href}>
+					<div class="strip">
+						{#each card.strip as img (img.src)}
+							<div><img src={img.src} {...imageAttrs(img.src)} alt={img.alt} loading="lazy" /></div>
+						{/each}
+					</div>
+					<div class="trip-body">
+						<h3>{card.title}</h3>
+						<p>{card.body}</p>
+						<span class="arrow-link">{card.cta}</span>
+					</div>
+				</a>
+			{/each}
 		</div>
+		<p class="beginners">
+			New to birding? <a href="{base}/trips#beginners">Join a morning walk for beginners →</a>
+		</p>
 	</div>
 </section>
 
@@ -116,60 +124,67 @@
 
 		<a class="library-cta" href="{base}/birds">
 			<span class="lc-text">
-				<strong>Explore our complete Chiapas bird list</strong>
-				<span>Every endemic and speciality worth travelling for, with an interactive map of where
-					to find them.</span>
+				<strong>Explore our Chiapas bird list</strong>
+				<span>Every endemic and speciality worth travelling for. Tick the ones you're after and
+					we'll plan a trip around them.</span>
 			</span>
 			<span class="lc-go" aria-hidden="true">→</span>
 		</a>
 	</div>
 </section>
 
-<!-- ═══ TRIPS ═══ -->
-<section class="trips" id="trips">
+<!-- ═══ REVIEWS ═══ -->
+<section class="reviews" id="reviews">
 	<div class="wrap">
-		<div class="trips-head">
-			<p class="eyebrow">Trips</p>
-			<h2>From a single morning to a full expedition</h2>
-			<p class="lede">
-				Some people join us for a day, others for a fortnight across the whole state. Take one of
-				the trips we already run, or tell us how long you have and which birds you're after and
-				we'll build the route around it.
-			</p>
+		<div class="rev-head">
+			<div class="g-badge">
+				<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+					<path
+						fill="#4285F4"
+						d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"
+					/>
+					<path
+						fill="#34A853"
+						d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"
+					/>
+					<path
+						fill="#FBBC05"
+						d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"
+					/>
+					<path
+						fill="#EA4335"
+						d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"
+					/>
+				</svg>
+				<span>Google Reviews</span>
+			</div>
+			<div class="rev-score">
+				<b>5.0</b> <span class="stars">★★★★★</span> <span class="rev-count">{GOOGLE_REVIEW_COUNT} reviews</span>
+			</div>
 		</div>
 
-		<div class="trip-grid">
-			{#each tripTeasers as card (card.title)}
-				<article class="trip-card">
-					<div class="strip">
-						{#each card.strip as img (img.src)}
-							<div><img src={img.src} {...imageAttrs(img.src)} alt={img.alt} loading="lazy" /></div>
-						{/each}
+		<div class="rev-track" bind:this={revTrack}>
+			{#each reviews as review (review.name)}
+				<div class="rev">
+					<div class="rev-who">
+						<span class="av">{review.initials}</span><span class="rev-name">{review.name}</span>
 					</div>
-					<div class="trip-body">
-						<h3>{card.title}</h3>
-						<p>{card.body}</p>
-						<!--
-							The routes themselves, by name, under the card that describes
-							them. The homepage is the most linked page on the site, and
-							until now the only way to a route page from here was a link to
-							a tab on /trips which did not render those links either. Four
-							pages with nothing pointing at them.
-						-->
-						{#if card.href === '/trips#multi-day'}
-							<ul class="route-list">
-								{#each multiDayTrips as trip (trip.slug)}
-									<li><a href="{base}/trips/{trip.slug}">{trip.name}</a></li>
-								{/each}
-							</ul>
-						{/if}
-						<a class="arrow-link" href={base + card.href}>{card.cta}</a>
-					</div>
-				</article>
+					<span class="stars">★★★★★</span>
+					<blockquote>{review.text}</blockquote>
+				</div>
 			{/each}
+		</div>
+
+		<div class="rev-controls">
+			<button class="rev-btn" onclick={() => scrollReviews(-1)} aria-label="Previous reviews">←</button>
+			<button class="rev-btn" onclick={() => scrollReviews(1)} aria-label="Next reviews">→</button>
+			<a class="rev-all" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
+				Read all {GOOGLE_REVIEW_COUNT} on Google →
+			</a>
 		</div>
 	</div>
 </section>
+
 
 <!-- ═══ GUIDES ═══ -->
 <section class="guides" id="guides">
@@ -254,148 +269,21 @@
 	</div>
 </section>
 
-<!-- ═══ REVIEWS ═══ -->
-<section class="reviews" id="reviews">
-	<div class="wrap">
-		<div class="rev-head">
-			<div class="g-badge">
-				<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-					<path
-						fill="#4285F4"
-						d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"
-					/>
-					<path
-						fill="#34A853"
-						d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"
-					/>
-					<path
-						fill="#FBBC05"
-						d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"
-					/>
-					<path
-						fill="#EA4335"
-						d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"
-					/>
-				</svg>
-				<span>Google Reviews</span>
-			</div>
-			<div class="rev-score">
-				<b>5.0</b> <span class="stars">★★★★★</span> <span class="rev-count">51 reviews</span>
-			</div>
-		</div>
-
-		<div class="rev-track" bind:this={revTrack}>
-			{#each reviews as review (review.name)}
-				<div class="rev">
-					<div class="rev-who">
-						<span class="av">{review.initials}</span><span class="rev-name">{review.name}</span>
-					</div>
-					<span class="stars">★★★★★</span>
-					<blockquote>{review.text}</blockquote>
-				</div>
-			{/each}
-		</div>
-
-		<div class="rev-controls">
-			<button class="rev-btn" onclick={() => scrollReviews(-1)} aria-label="Previous reviews">←</button>
-			<button class="rev-btn" onclick={() => scrollReviews(1)} aria-label="Next reviews">→</button>
-			<a class="rev-all" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
-				Read all 51 on Google →
-			</a>
-		</div>
-	</div>
-</section>
-
-<!-- ═══ WHY CARDELLINA ═══ -->
-<section class="genus">
-	<div class="wrap">
-		<div class="genus-grid">
-			<figure class="genus-mark">
-				<!-- Sized so the browser reserves the space before the file arrives.
-				     Without these the caption and everything under it jumped when the
-				     logo loaded, which was most of one of the layout shifts. -->
-				<img
-					src={asset('images/cardellina-logo-r-ouLe0QMSi7BFi1G9-thumb.webp')}
-					alt="The Cardellina Birding Tours logo: three Cardellina warblers"
-					width="420"
-					height="420"
-					loading="lazy"
-				/>
-				<figcaption>Red Warbler · Red-faced Warbler · Pink-headed Warbler</figcaption>
-			</figure>
-
-			<div>
-				<p class="eyebrow">Why "Cardellina"</p>
-				<h2>Four of the five live here</h2>
-				<p class="lede">
-					<em>Cardellina</em> is a genus of five warblers, and four of them occur in Chiapas,
-					including the Pink-headed Warbler, which is found almost nowhere else. The three on our
-					logo reflect our team.
-				</p>
-
-				<ul class="warblers">
-					{#each warblers as w (w.name)}
-						<li>
-							<span class="dot"></span>
-							<div>
-								<span class="nm">{w.name}</span><span class="sci">{w.sci}</span>
-								<p class="rl">{@html w.role}</p>
-							</div>
-						</li>
-					{/each}
-				</ul>
-
-				<p class="genus-foot">
-					The remaining two, Wilson's and Canada Warbler, pass through Chiapas on migration each
-					year.
-				</p>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- ═══ HOW WE BIRD ═══ -->
-<section class="how">
-	<div class="wrap">
-		<div class="how-grid">
-			<div>
-				<p class="eyebrow">In the field</p>
-				<h2>How we like to bird</h2>
-				<p class="lede">
-					A few things matter to us beyond the birds themselves, mainly how we treat the places we
-					visit, the people who live there, and our guests.
-				</p>
-				<ul class="principles">
-					{#each principles as p (p)}
-						<li>{p}</li>
-					{/each}
-				</ul>
-			</div>
-			<figure class="how-img">
-				<img
-					src={asset('images/customer-birding-with-sabes-aves-and-valente-A85E1ZjQr2IV3DBy-full.webp')} {...imageAttrs(asset('images/customer-birding-with-sabes-aves-and-valente-A85E1ZjQr2IV3DBy-full.webp'))}
-					alt="Valente watching a guest get onto a bird in the highlands"
-					loading="lazy"
-				/>
-				<figcaption>Valente with a guest, above San Cristóbal</figcaption>
-			</figure>
-		</div>
-	</div>
-</section>
-
 <style>
 	/* ═══ HERO ═══ */
 	.hero {
 		position: relative;
-		min-height: clamp(460px, 54vw, 720px);
+		/* Never taller than the screen under the 75px menu bar, so the buttons
+		   and the review line are always in view on a laptop. */
+		min-height: clamp(440px, min(54vw, calc(100svh - 75px)), 720px);
 		display: flex;
 		align-items: flex-end;
 		background:
 			linear-gradient(
 				180deg,
-				rgba(22, 36, 31, 0.55) 0%,
-				rgba(22, 36, 31, 0.35) 35%,
-				rgba(22, 36, 31, 0.94) 100%
+				rgba(38, 48, 58, 0.55) 0%,
+				rgba(38, 48, 58, 0.35) 35%,
+				rgba(38, 48, 58, 0.94) 100%
 			),
 			var(--hero-img) 0% center/cover no-repeat;
 		background-color: var(--ink);
@@ -403,8 +291,8 @@
 	}
 
 	.hero-inner {
-		padding-bottom: 4rem;
-		padding-top: 9.5rem;
+		padding-bottom: 3rem;
+		padding-top: 3rem;
 		width: 100%;
 	}
 
@@ -454,43 +342,6 @@
 		color: #fff;
 	}
 
-	/* ═══ STATS BAND ═══ */
-	.stats {
-		background: var(--ink);
-		border-top: 1px solid rgba(255, 255, 255, 0.09);
-		padding: 0;
-	}
-	.stats-grid {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-	}
-	.stat {
-		padding: 2.1rem 1.5rem;
-		border-right: 1px solid rgba(255, 255, 255, 0.09);
-	}
-	.stat:last-child {
-		border-right: none;
-	}
-	.stat .n {
-		font-family: var(--display);
-		font-size: 34px;
-		font-weight: 400;
-		color: #fff;
-		line-height: 1.05;
-		margin-bottom: 0.45rem;
-		letter-spacing: -0.01em;
-	}
-	/* The last stat used to be a long phrase and needed shrinking; now it is a
-	   numeral like the others, so it keeps the same size. */
-	.stat .l {
-		font-family: var(--mono);
-		font-size: 11px;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--moss);
-		line-height: 1.5;
-	}
-
 	/* ═══ SECTION SEAMS ═══
 	   Every section takes the global 5.5rem top and bottom, so the gap between
 	   any two is a uniform 176px. That reads correctly only where the change of
@@ -507,15 +358,9 @@
 	   points of mist. Tightening the seam is what actually works. Stated as a
 	   pair rule rather than as padding on the six sections, so reordering them
 	   cannot leave the wrong side tightened. */
-	.case:has(+ .trips),
-	.reviews:has(+ .genus),
-	.genus:has(+ .how) {
-		padding-bottom: 3.25rem;
-	}
-	.case + .trips,
-	.reviews + .genus,
-	.genus + .how {
-		padding-top: 3.25rem;
+	.trips {
+		padding-top: 2.5rem;
+		padding-bottom: 2.5rem;
 	}
 
 	/* ═══ THE CASE ═══ */
@@ -571,7 +416,7 @@
 	.hl-sci {
 		display: block;
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-style: italic;
 		color: var(--stone);
 		margin: 2px 0 0.5rem;
@@ -654,14 +499,8 @@
 
 	/* ═══ TRIPS ═══ */
 	.trips {
-		background: var(--paper);
-	}
-	.trips-head {
-		margin-bottom: 2.6rem;
-		max-width: 62ch;
-	}
-	.trips-head h2 {
-		margin-bottom: 0.9rem;
+		/* Tinted, so it reads as its own band now that paper and white match. */
+		background: var(--mist);
 	}
 
 	.trip-grid {
@@ -680,6 +519,14 @@
 		transition:
 			border-color 0.2s ease,
 			transform 0.2s ease;
+	}
+	.trip-card {
+		color: inherit;
+		text-decoration: none;
+	}
+	.trip-card {
+		color: inherit;
+		text-decoration: none;
 	}
 	.trip-card:hover {
 		border-color: var(--canopy);
@@ -712,25 +559,6 @@
 		flex-direction: column;
 		flex: 1;
 	}
-	.route-list {
-		list-style: none;
-		margin: -0.3rem 0 1rem;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.3rem;
-	}
-	.route-list a {
-		font-size: 15px;
-		color: var(--canopy);
-		text-decoration: none;
-		border-bottom: 1px solid var(--rule);
-		padding-bottom: 1px;
-	}
-	.route-list a:hover {
-		color: var(--phwa);
-		border-color: var(--phwa);
-	}
 
 	.trip-body h3 {
 		font-size: 26px;
@@ -742,6 +570,34 @@
 		line-height: 1.65;
 		margin-bottom: 1.4rem;
 		flex: 1;
+	}
+
+	.beginners {
+		margin: 1.4rem 0 0;
+		font-size: 15px;
+		color: var(--stone);
+	}
+	.beginners a {
+		color: var(--phwa);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.beginners a:hover {
+		text-decoration: underline;
+	}
+
+	.beginners {
+		margin: 1.4rem 0 0;
+		font-size: 15px;
+		color: var(--stone);
+	}
+	.beginners a {
+		color: var(--phwa);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.beginners a:hover {
+		text-decoration: underline;
 	}
 
 	/* ═══ GUIDES ═══ */
@@ -830,7 +686,7 @@
 	}
 	.guide .role {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--phwa);
@@ -844,7 +700,7 @@
 	}
 	.guide .super {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		color: var(--moss);
 		padding-top: 1rem;
@@ -924,7 +780,7 @@
 		transform: scale(1.1);
 	}
 	.lite-yt:hover .lite-play-bg {
-		fill: #d6446f;
+		fill: #c8344f;
 		opacity: 1;
 	}
 	.lite-yt iframe {
@@ -933,102 +789,6 @@
 		width: 100%;
 		height: 100%;
 		border: 0;
-	}
-
-	/* ═══ WHY CARDELLINA ═══ */
-	.genus {
-		background: var(--paper);
-	}
-	.genus-grid {
-		display: grid;
-		grid-template-columns: 300px 1fr;
-		gap: 4.5rem;
-		align-items: center;
-	}
-	.genus-mark img {
-		width: 100%;
-		max-width: 290px;
-		/* Required, because the img carries width and height attributes. Without
-		   a CSS height the attribute becomes the used height, and a 420-tall box
-		   at 290 wide stretched the logo out of shape. The attributes are there
-		   so the browser can reserve the right space before the file arrives;
-		   height:auto is what lets it keep the proportions while doing so. */
-		height: auto;
-	}
-	.genus-mark figcaption {
-		font-family: var(--mono);
-		font-size: 10.5px;
-		letter-spacing: 0.06em;
-		color: var(--stone);
-		text-align: center;
-		margin-top: 1rem;
-		line-height: 1.7;
-	}
-	.genus h2 {
-		margin-bottom: 1rem;
-	}
-	.genus :global(.lede) {
-		margin-bottom: 2rem;
-	}
-
-	.warblers {
-		list-style: none;
-		margin: 0;
-	}
-	.warblers li {
-		display: grid;
-		grid-template-columns: 8px 1fr;
-		gap: 1rem;
-		padding: 1.05rem 0;
-		border-top: 1px solid var(--rule);
-		align-items: start;
-	}
-	.warblers li:last-child {
-		border-bottom: 1px solid var(--rule);
-	}
-	.warblers .dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		margin-top: 9px;
-	}
-	.warblers li:nth-child(1) .dot {
-		background: #e8a0bc;
-	}
-	.warblers li:nth-child(2) .dot {
-		background: #c0392b;
-	}
-	.warblers li:nth-child(3) .dot {
-		background: #9b1b12;
-	}
-	.warblers .nm {
-		font-family: var(--display);
-		font-size: 18px;
-		font-weight: 500;
-	}
-	.warblers .sci {
-		font-family: var(--mono);
-		font-size: 11px;
-		color: var(--stone);
-		margin-left: 7px;
-	}
-	.warblers .rl {
-		font-size: 15px;
-		color: var(--stone);
-		line-height: 1.6;
-		margin-top: 2px;
-	}
-	.warblers .rl :global(b) {
-		color: var(--ink);
-		font-weight: 700;
-	}
-
-	.genus-foot {
-		font-size: 14.5px;
-		color: var(--stone);
-		margin-top: 1.5rem;
-		font-style: italic;
-		line-height: 1.6;
 	}
 
 	/* ═══ REVIEWS ═══ */
@@ -1071,7 +831,7 @@
 	}
 	.rev-count {
 		font-family: var(--mono);
-		font-size: 12px;
+		font-size: 13px;
 		color: var(--stone);
 	}
 
@@ -1176,57 +936,6 @@
 		border-color: var(--phwa);
 	}
 
-	/* ═══ HOW WE BIRD ═══ */
-	.how {
-		background: var(--mist);
-	}
-	.how-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 4rem;
-		align-items: center;
-	}
-	.how h2 {
-		margin-bottom: 1.2rem;
-	}
-	.how :global(.lede) {
-		margin-bottom: 2rem;
-	}
-	.principles {
-		list-style: none;
-	}
-	.principles li {
-		padding: 0.85rem 0 0.85rem 1.6rem;
-		border-top: 1px solid var(--rule);
-		font-size: 16px;
-		line-height: 1.6;
-		position: relative;
-	}
-	.principles li:last-child {
-		border-bottom: 1px solid var(--rule);
-	}
-	.principles li::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 1.45rem;
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background: var(--phwa);
-	}
-	.how-img img {
-		width: 100%;
-		border-radius: 3px;
-	}
-	.how-img figcaption {
-		font-family: var(--mono);
-		font-size: 11px;
-		color: var(--stone);
-		margin-top: 0.7rem;
-		letter-spacing: 0.04em;
-	}
-
 	/* ═══ RESPONSIVE ═══ */
 	@media (max-width: 900px) {
 		.hero {
@@ -1236,33 +945,14 @@
 			background-size: auto, cover;
 			min-height: clamp(420px, 90vw, 560px);
 		}
-		.stats-grid {
-			grid-template-columns: 1fr 1fr;
-		}
-		.stat:nth-child(2) {
-			border-right: none;
-		}
-		.stat:nth-child(1),
-		.stat:nth-child(2) {
-			border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-		}
 		.gh-cols {
 			grid-template-columns: 1fr;
 			gap: 1.4rem;
 		}
 		.trip-grid,
-		.guide-grid,
-		.how-grid {
+		.guide-grid {
 			grid-template-columns: 1fr;
 			gap: 2.5rem;
-		}
-		.genus-grid {
-			grid-template-columns: 1fr;
-			gap: 2.5rem;
-		}
-		.genus-mark {
-			max-width: 240px;
-			margin: 0 auto;
 		}
 		.film {
 			grid-template-columns: 1fr;
@@ -1283,13 +973,6 @@
 		.strip,
 		.strip img {
 			height: 100px;
-		}
-		.stats-grid {
-			grid-template-columns: 1fr;
-		}
-		.stat {
-			border-right: none;
-			border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 		}
 	}
 </style>

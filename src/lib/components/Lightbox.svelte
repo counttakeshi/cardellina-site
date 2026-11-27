@@ -121,7 +121,7 @@
 
 	figcaption {
 		font-family: var(--mono);
-		font-size: 11.5px;
+		font-size: 13px;
 		letter-spacing: 0.03em;
 		color: rgba(255, 255, 255, 0.75);
 		text-align: center;

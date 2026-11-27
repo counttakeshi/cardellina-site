@@ -171,10 +171,12 @@
 					<label for="cf-phone">WhatsApp or phone</label>
 					<input id="cf-phone" name="Phone" type="tel" autocomplete="tel" />
 				</div>
-				<div class="field">
-					<label for="cf-country">Where are you travelling from?</label>
-					<input id="cf-country" name="Travelling from" type="text" autocomplete="country-name" />
-				</div>
+				{#if kind === 'personalised'}
+					<div class="field">
+						<label for="cf-country">Where are you travelling from?</label>
+						<input id="cf-country" name="Travelling from" type="text" autocomplete="country-name" />
+					</div>
+				{/if}
 			</div>
 		{/if}
 
@@ -196,20 +198,9 @@
 					<input id="cf-people" name="Number of people" type="number" min="1" required />
 				</div>
 				<div class="field">
-					<label for="cf-exp">Birding experience</label>
-					<select id="cf-exp" name="Birding experience">
-						<option value="">Select…</option>
-						<option>First time birding</option>
-						<option>Casual — I enjoy birds</option>
-						<option>Experienced birder</option>
-						<option>Serious lister</option>
-					</select>
+					<label for="cf-pickup">Where are you staying?</label>
+					<input id="cf-pickup" name="Pickup location" type="text" />
 				</div>
-			</div>
-
-			<div class="field">
-				<label for="cf-pickup">Where are you staying? (for pickup)</label>
-				<input id="cf-pickup" name="Pickup location" type="text" />
 			</div>
 		{:else if kind === 'multi-day'}
 			<div class="field-row">
@@ -273,15 +264,6 @@
 				</div>
 			</div>
 
-			<div class="field">
-				<label for="cf-arrival">Arrival and departure plans</label>
-				<input
-					id="cf-arrival"
-					name="Arrival and departure"
-					type="text"
-					placeholder="Which airport, and which dates, if you know"
-				/>
-			</div>
 		{:else if kind === 'personalised'}
 			<div class="field-row">
 				<div class="field">
@@ -315,7 +297,7 @@
 			</div>
 		{/if}
 
-		{#if booking}
+		{#if kind === 'multi-day'}
 			<div class="field">
 				<label for="cf-species">Target species</label>
 				<input
@@ -343,10 +325,12 @@
 			<textarea
 				id="cf-msg"
 				name="Message"
-				rows="5"
+				rows={kind === 'day' ? 3 : 5}
 				placeholder={kind === 'general'
 					? "A question, a bird you're chasing, or just where you've got to in planning"
-					: ''}
+					: kind === 'day'
+						? 'Birds you most want to see, and any mobility or dietary needs'
+						: ''}
 				required={kind === 'general'}
 			></textarea>
 		</div>
@@ -395,15 +379,17 @@
 			<button class="submit-btn" type="submit" disabled={status === 'sending'}>
 				{#if status === 'sending'}
 					Sending…
+				{:else if kind === 'day'}
+					Request this date
 				{:else if booking}
-					Send booking enquiry
+					Ask about these dates
 				{:else if kind === 'personalised'}
-					Send this to us
+					Send it over
 				{:else}
 					Send it
 				{/if}
 			</button>
-			<p class="fine">We reply within 24 hours. Your details stay with us.</p>
+			<p class="fine">We reply within 24 hours.</p>
 		</div>
 
 		<p class="status err" role="alert" aria-live="assertive" hidden={status !== 'error'}>
@@ -437,7 +423,7 @@
 	}
 	.bb-label {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -450,7 +436,7 @@
 	}
 	.bb-meta {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		color: var(--stone);
 	}
 
@@ -461,7 +447,7 @@
 	.field label {
 		display: block;
 		font-family: var(--mono);
-		font-size: 12px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
@@ -572,7 +558,7 @@
 		transition: background 0.18s;
 	}
 	.submit-btn:hover:not(:disabled) {
-		background: #bf3a61;
+		background: #a92a43;
 	}
 	.submit-btn:focus-visible {
 		outline: 2px solid var(--ink);

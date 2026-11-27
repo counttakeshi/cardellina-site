@@ -258,7 +258,7 @@
 
 	.form-label {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -394,7 +394,7 @@
 	}
 	.info-card .lbl {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.07em;
 		text-transform: uppercase;
 		color: var(--phwa);
@@ -448,7 +448,7 @@
 	}
 	.reply-note {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		color: var(--stone);
 		margin-top: 1.8rem;
 		text-align: center;

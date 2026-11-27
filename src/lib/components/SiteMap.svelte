@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { sites, mapBirds, MAP_VIEWBOX, TIER_LABELS, type Site } from '$lib/data/sites';
+	import { REGIONS, regionShapes } from '$lib/data/regions';
 	import { species } from '$lib/data/species';
 	import { photoFor, imageUrl } from '$lib/ledger';
 	import mapBase from './map-base.svg?raw';
@@ -26,13 +27,16 @@
 		pickedSites?: string[];
 		/** Bird names the reader has added to their target list. Bindable. */
 		pickedBirds?: string[];
+		/** The bird library's target list: every site holding one of these lights up. */
+		focusBirds?: string[];
 	}
 
 	let {
 		compact = false,
 		inForm = false,
 		pickedSites = $bindable([]),
-		pickedBirds = $bindable([])
+		pickedBirds = $bindable([]),
+		focusBirds = []
 	}: Props = $props();
 
 	/**
@@ -99,14 +103,9 @@
 	 * to print a key under the map; now it only groups the site list, where each
 	 * heading names the habitat and makes the key redundant.
 	 */
-	const LEGEND = [
-		{ color: '#2E6E52', label: 'Cloud forest' },
-		{ color: '#6E8B4A', label: 'Pine-oak' },
-		{ color: '#3E8C7E', label: 'Pacific slope' },
-		{ color: '#1E6E5A', label: 'Rainforest' },
-		{ color: '#B08033', label: 'Thorn forest' },
-		{ color: '#4E7A9B', label: 'Coast & wetland' }
-	];
+	/** The six regions, which colour the dots and group the site list. */
+	const LEGEND = REGIONS.map((r) => ({ color: r.color, label: r.name }));
+	const regionTint = regionShapes(sites);
 
 	const selectedSite = $derived(sites.find((s) => s.id === selectedSiteId) ?? null);
 	const activeBird = $derived(mapBirds.find((b) => b.name === selectedBird) ?? null);
@@ -117,8 +116,15 @@
 		return mapBirds.filter((b) => b.name.toLowerCase().includes(q)).slice(0, 10);
 	});
 
+	/** Sites holding at least one bird on the target list. */
+	const focusSites = $derived.by(() => {
+		const wanted = new Set(focusBirds.map((n) => n.toLowerCase()));
+		return new Set(mapBirds.filter((b) => wanted.has(b.name.toLowerCase())).flatMap((b) => b.sites));
+	});
+
 	const highlighted = $derived.by(() => {
 		if (mode === 'species') return new Set(activeBird?.sites ?? []);
+		if (!selectedSiteId && focusSites.size) return focusSites;
 		return new Set(selectedSiteId ? [selectedSiteId] : []);
 	});
 
@@ -210,7 +216,9 @@
 		<div class="map-panel">
 			<p class="hint">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /></svg>
-				{#if mode === 'site'}
+				{#if mode === 'site' && focusSites.size}
+					{focusSites.size} site{focusSites.size === 1 ? ' holds' : 's hold'} birds on your list. Tap one to see what else is there.
+				{:else if mode === 'site'}
 					Tap any coloured dot to see the birds at that site.
 				{:else}
 					Search for a bird below — the map lights up where we find it.
@@ -225,6 +233,12 @@
 					aria-label="Map of birding sites across Chiapas"
 				>
 					{@html mapBase}
+					<!-- The state tinted by region, the same colours as the dots and the planner. -->
+					<g class="tint" clip-path="url(#stateclip)" aria-hidden="true">
+						{#each regionTint as sh (sh.region.id)}
+							<path d={sh.d} fill={sh.region.color} fill-opacity="0.2" />
+						{/each}
+					</g>
 
 					{#each sites as site (site.id)}
 						{@const on = highlighted.has(site.id)}
@@ -414,7 +428,7 @@
 					{/if}
 					<div class="sc-foot">
 						{#if compact}
-							<a class="btn" href="{base}/trips#personalised">See the full map</a>
+							<a class="btn" href="{base}/birds">See the full map</a>
 						{:else if !inForm}
 							<a class="btn" href="{base}/contact">Ask about birding here</a>
 						{/if}
@@ -471,7 +485,7 @@
 	}
 	.mode {
 		font-family: var(--mono);
-		font-size: 12px;
+		font-size: 13px;
 		padding: 10px 18px;
 		border: 1px solid var(--rule);
 		background: var(--white);
@@ -675,7 +689,7 @@
 	}
 	.sl-lead {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -689,7 +703,7 @@
 		align-items: center;
 		gap: 7px;
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: var(--canopy);
@@ -722,7 +736,7 @@
 	}
 	.sl-elev {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		color: var(--stone);
 		flex-shrink: 0;
 	}
@@ -799,7 +813,7 @@
 	}
 	.sc-hab {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--phwa);
@@ -823,7 +837,7 @@
 	}
 	.sc-elev {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		color: var(--stone);
 		margin-bottom: 1.1rem;
 	}
@@ -856,7 +870,7 @@
 	}
 	.addbtn {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		white-space: nowrap;
 		padding: 5px 10px;
@@ -882,13 +896,13 @@
 	}
 	.sc-cred {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		color: var(--lichen);
 		margin: 0.2rem 0 0.6rem;
 	}
 	.sc-tap {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.02em;
 		text-transform: none;
 		color: var(--lichen);
@@ -922,7 +936,7 @@
 		text-align: center;
 		border: 1px dashed var(--rule);
 		border-radius: 4px;
-		font-size: 11.5px;
+		font-size: 13px;
 		font-style: italic;
 		color: var(--stone);
 		padding: 0 0.6rem;
@@ -939,7 +953,7 @@
 	}
 	.bpop-cred {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		color: var(--lichen);
 		margin: 0 0 0.7rem;
 	}
@@ -951,7 +965,7 @@
 	}
 	.bpop-link {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		color: var(--canopy);
 		text-decoration: none;
@@ -965,7 +979,7 @@
 
 	.sc-birds-lbl {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -1007,7 +1021,7 @@
 	/* A bird already on the list keeps a mark even when its photo is closed. */
 	.bird.picked::before {
 		content: '✓';
-		font-size: 10px;
+		font-size: 13px;
 		color: var(--phwa);
 	}
 	.bird.open.picked::before {
@@ -1018,7 +1032,7 @@
 	}
 	.bt {
 		font-family: var(--mono);
-		font-size: 8.5px;
+		font-size: 13px;
 		font-style: normal;
 		font-weight: 500;
 		letter-spacing: 0.04em;
@@ -1084,7 +1098,7 @@
 	.birdsearch label {
 		display: block;
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -1167,7 +1181,7 @@
 	.sc-sites em {
 		font-family: var(--mono);
 		font-style: normal;
-		font-size: 10px;
+		font-size: 13px;
 		color: var(--stone);
 		line-height: 1.5;
 	}
@@ -1234,5 +1248,8 @@
 		.site-card {
 			animation: none;
 		}
+	}
+	.tint {
+		pointer-events: none;
 	}
 </style>

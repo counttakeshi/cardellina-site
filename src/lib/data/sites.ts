@@ -1,5 +1,6 @@
 import type { TierCode } from './taxonomy';
 import { allLocations, type LedgerLocation } from '$lib/ledger';
+import { regionOf } from './regions';
 
 /**
  * The birding sites behind "Everywhere we bird".
@@ -186,6 +187,8 @@ export const sites: Site[] = allLocations()
 	.map((l) => ({
 		...l,
 		...MAP_META[l.id],
+		// One colour per region (regions.ts), not per habitat.
+		zoneColor: regionOf(l.id)?.color ?? MAP_META[l.id].zoneColor,
 		birds: l.key_species.map((name) => ({ name, tier: SPECIES_TIERS[name] ?? null }))
 	}));
 

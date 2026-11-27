@@ -50,7 +50,7 @@
 		align-items: center;
 		gap: 0 0.5rem;
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 	}
 

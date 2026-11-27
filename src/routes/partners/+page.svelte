@@ -135,7 +135,7 @@
 	}
 	.pj-where {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -156,7 +156,7 @@
 	}
 	.pj-facts span {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		color: var(--stone);
 		background: var(--white);

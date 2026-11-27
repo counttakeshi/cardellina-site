@@ -60,9 +60,9 @@
 					hint: 'Three days to a full expedition'
 				},
 				{
-					label: 'Build Your Own',
-					href: '/trips#personalised',
-					hint: 'Your dates, your target birds'
+					label: 'Around Your Birds',
+					href: '/plan',
+					hint: 'Your dates, your target list'
 				}
 			]
 		},
@@ -272,7 +272,7 @@
 	}
 	.site-header.scrolled {
 		border-bottom-color: var(--rule);
-		box-shadow: 0 6px 20px rgba(22, 36, 31, 0.06);
+		box-shadow: 0 6px 20px rgba(38, 48, 58, 0.06);
 	}
 
 	.bar {
@@ -310,7 +310,7 @@
 	.brand-text em {
 		font-family: var(--mono);
 		font-style: normal;
-		font-size: 9.5px;
+		font-size: 13px;
 		letter-spacing: 0.13em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -402,7 +402,7 @@
 		background: var(--white);
 		border: 1px solid var(--rule);
 		border-radius: 8px;
-		box-shadow: 0 14px 34px rgba(22, 36, 31, 0.13);
+		box-shadow: 0 14px 34px rgba(38, 48, 58, 0.13);
 	}
 	.sub a {
 		display: block;
@@ -426,7 +426,7 @@
 	}
 	.sub-hint {
 		display: block;
-		font-size: 12.5px;
+		font-size: 13px;
 		color: var(--stone);
 		line-height: 1.45;
 		margin-top: 1px;
@@ -451,7 +451,7 @@
 			transform 0.16s ease;
 	}
 	.cta:hover {
-		background: #bf3a61;
+		background: #a92a43;
 		transform: translateY(-1px);
 	}
 
@@ -506,7 +506,7 @@
 			background: var(--white);
 			border-top: 1px solid var(--rule);
 			border-bottom: 1px solid var(--rule);
-			box-shadow: 0 16px 30px rgba(22, 36, 31, 0.1);
+			box-shadow: 0 16px 30px rgba(38, 48, 58, 0.1);
 			padding: 0.6rem 1.5rem 1.1rem;
 			max-height: calc(100dvh - 64px);
 			overflow-y: auto;
@@ -571,7 +571,7 @@
 			font-size: 18px;
 		}
 		.brand-text em {
-			font-size: 8.5px;
+			font-size: 13px;
 			letter-spacing: 0.1em;
 		}
 	}

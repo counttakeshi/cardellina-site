@@ -1014,7 +1014,7 @@ export const tourDetails: TourDetail[] = [
 		"kind": "day",
 		"title": "La Sepultura",
 		"hero": asset("images/5a00c77407956732f80e74b002410be9-mk3qQ8RrkvuyPp7o-full.webp"),
-		"heroFocus": "50% 32%",
+		"heroFocus": "50% 16%",
 		"facts": [
 			{
 				"label": "Duration",

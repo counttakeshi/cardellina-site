@@ -190,7 +190,7 @@
 	.quick-ref th {
 		text-align: left;
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -267,7 +267,7 @@
 
 	.photo-credit {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		color: var(--stone);
 		margin-top: 7px;
 		text-align: right;
@@ -302,7 +302,7 @@
 	}
 	.quick-ref td:first-child {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -319,7 +319,7 @@
 		font-family: var(--mono);
 		border-radius: 3px;
 		padding: 2px 8px;
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.03em;
 	}
@@ -356,7 +356,7 @@
 	}
 
 	.page-wrap :global(sup) {
-		font-size: 11px;
+		font-size: 13px;
 		line-height: 0;
 		position: relative;
 		vertical-align: baseline;
@@ -383,7 +383,7 @@
 	}
 	.authors-note-label {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -420,7 +420,7 @@
 		letter-spacing: 0.01em;
 	}
 	.cta-block a.btn:hover {
-		background: #bf3a61;
+		background: #a92a43;
 	}
 
 	.sources {
@@ -432,7 +432,7 @@
 	}
 	.sources h3 {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
 		color: var(--ink);
 		margin: 0 0 0.8rem;

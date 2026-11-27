@@ -8,6 +8,7 @@
 	import { breadcrumbJsonLd, personJsonLd } from '$lib/jsonld';
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import { imageAttrs } from '$lib/imageSize';
+	import Genus from '$lib/components/Genus.svelte';
 
 	/** Title and description overrides for this page; empty until Ben fills them. */
 	const seo = fixedSeo('/guides');
@@ -85,6 +86,12 @@
 		or unleash our inner listers at a moment's notice, and we build each trip around our guests,
 		drawing on our experience across many cultures and languages.
 	</p>
+	<!-- The proof a list-holder arriving from eBird looks for, in one line. -->
+	<ul class="creds">
+		<li>Chiapas lists of about 600 species each</li>
+		<li>Regularly among the top 10 eBirders in Chiapas</li>
+		<li>The first eBird record of Stygian Owl in Chiapas since the 1980s</li>
+	</ul>
 </div>
 
 <div class="wrap">
@@ -252,6 +259,8 @@
 	</div>
 </section>
 
+<Genus />
+
 <style>
 	.masthead {
 		padding: 3.2rem 0 0.5rem;
@@ -370,7 +379,7 @@
 	}
 	.wwhere {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -422,11 +431,11 @@
 		left: 1rem;
 		bottom: 1rem;
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: #fff;
-		background: rgba(22, 36, 31, 0.78);
+		background: rgba(38, 48, 58, 0.78);
 		padding: 5px 11px;
 		border-radius: 2px;
 	}
@@ -439,7 +448,7 @@
 	}
 	.g-role {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -467,7 +476,7 @@
 	}
 	.fact .flbl {
 		font-family: var(--mono);
-		font-size: 9.5px;
+		font-size: 13px;
 		letter-spacing: 0.07em;
 		text-transform: uppercase;
 		color: var(--phwa);
@@ -508,7 +517,7 @@
 	.g-review .who {
 		font-family: var(--mono);
 		font-style: normal;
-		font-size: 11px;
+		font-size: 13px;
 		color: var(--stone);
 		letter-spacing: 0.03em;
 	}
@@ -590,7 +599,7 @@
 			opacity 0.2s;
 	}
 	.lite-yt:hover .lite-play-bg {
-		fill: #d6446f;
+		fill: #c8344f;
 		opacity: 1;
 	}
 	.lite-yt iframe {
@@ -615,6 +624,22 @@
 		color: var(--stone);
 		margin-bottom: 2.4rem;
 		max-width: 60ch;
+	}
+	.creds {
+		list-style: none;
+		margin: 1.2rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.4rem;
+		font-size: 15px;
+		color: var(--canopy);
+	}
+	.creds li::before {
+		content: "✓";
+		color: var(--phwa);
+		font-weight: 700;
+		margin-right: 0.45rem;
 	}
 	.vgrid {
 		display: grid;

@@ -13,19 +13,23 @@ import { browser } from '$app/environment';
 type ClarityFn = (...args: unknown[]) => void;
 
 /**
- * Sends an event, if and only if Clarity is actually running.
+ * Sends an event to Clarity and to Google Tag Manager, to whichever is running.
  *
- * Clarity.svelte installs `window.clarity` as part of loading the tag, and it
- * does not load it at all for a visitor in the EEA who has not consented. So
- * the presence of the function is itself the consent check: no tag, no global,
- * no event. There is no separate flag to keep in step with the banner.
+ * Clarity.svelte installs `window.clarity`, and GoogleTagManager.svelte
+ * installs `window.dataLayer`, only once each tag is allowed to load. Neither
+ * loads for a visitor in the EEA who has not consented, so the presence of the
+ * global is itself the consent check: no tag, no global, no event. There is no
+ * separate flag to keep in step with the banner.
+ *
+ * In GTM, a Custom Event trigger on these names (enquiry_submit,
+ * whatsapp_click, email_click, phone_click) turns them into GA4 events.
  */
 export function track(event: string): void {
 	if (!browser) return;
-	const clarity = (window as unknown as { clarity?: ClarityFn }).clarity;
-	if (typeof clarity !== 'function') return;
+	const w = window as unknown as { clarity?: ClarityFn; dataLayer?: unknown[] };
 	try {
-		clarity('event', event);
+		if (typeof w.clarity === 'function') w.clarity('event', event);
+		if (Array.isArray(w.dataLayer)) w.dataLayer.push({ event });
 	} catch {
 		// Analytics must never be able to break the page it is measuring.
 	}

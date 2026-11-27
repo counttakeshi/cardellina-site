@@ -2,9 +2,8 @@
 	import { asset } from '$lib/ledger';
 	import { base } from '$app/paths';
 	import { dayTours, multiDayTrips } from '$lib/data/trips';
-	import SiteMap from '$lib/components/SiteMap.svelte';
-	import ContactForm from '$lib/components/ContactForm.svelte';
-	import { EBIRD_TARGETS } from '$lib/config';
+	import RouteMap from '$lib/components/RouteMap.svelte';
+	import { BEGINNER_WALK_URL } from '$lib/config';
 	import Seo from '$lib/components/Seo.svelte';
 	import { pageTitle, pageDescription, fixedSeo } from '$lib/seo';
 	import { crumbsFor } from '$lib/breadcrumbs';
@@ -19,16 +18,15 @@
 
 	const HERO = asset('images/dscn5960-AGB2B6qXevFLZNPP-full.webp');
 
-	type Panel = 'day' | 'multi-day' | 'personalised';
+	type Panel = 'day' | 'multi-day';
 
 	const PANELS: { id: Panel; label: string; blurb: string }[] = [
-		{ id: 'day', label: 'Day tours', blurb: 'One morning out, from the highlands to the coast' },
+		{ id: 'day', label: 'Day trips', blurb: 'One morning out, from the highlands to the coast' },
 		{
 			id: 'multi-day',
-			label: 'Multi-day',
+			label: 'Multi-day trips',
 			blurb: 'Routes we know well, three days to a full expedition'
-		},
-		{ id: 'personalised', label: 'Build your own', blurb: 'Tell us the shape and we plan it' }
+		}
 	];
 
 	let panel = $state<Panel>('day');
@@ -38,10 +36,16 @@
 	// has to serve every URL. A hash never reaches the server, so it is safe.
 	function panelFromHash(hash: string): Panel | null {
 		const id = hash.replace(/^#/, '');
+		if (id === 'beginners') return 'day';
 		return PANELS.some((p) => p.id === id) ? (id as Panel) : null;
 	}
 
 	$effect(() => {
+		// The planner used to be a third panel here; old links still point at it.
+		if (window.location.hash === '#personalised') {
+			window.location.replace(`${base}/plan`);
+			return;
+		}
 		const sync = () => {
 			const found = panelFromHash(window.location.hash);
 			if (found) panel = found;
@@ -57,28 +61,6 @@
 		history.replaceState(null, '', `#${id}`);
 	}
 
-	// ── the builder ───────────────────────────────────────────────────────────
-	const DURATIONS = [
-		'A single day',
-		'2–3 days',
-		'4–7 days',
-		'8–14 days',
-		'Longer than two weeks',
-		'Not sure yet'
-	];
-
-	let duration = $state('');
-	let startDate = $state('');
-	let targets = $state('');
-	// Filled from the map: sites added to the itinerary, birds added to the list.
-	let pickedSites = $state<string[]>([]);
-	let pickedBirds = $state<string[]>([]);
-
-	const answered = $derived(
-		[duration, startDate, targets].filter((v) => v.trim() !== '').length +
-			pickedSites.length +
-			pickedBirds.length
-	);
 </script>
 
 <Seo
@@ -106,6 +88,10 @@
 				<span class="t-blurb">{p.blurb}</span>
 			</button>
 		{/each}
+		<a class="tab tab-link" href="{base}/plan">
+			<span class="t-label">Personalised trip →</span>
+			<span class="t-blurb">Tell us your birds and we plan the route</span>
+		</a>
 	</nav>
 </div>
 
@@ -148,6 +134,19 @@
 						</div>
 					</article>
 				{/each}
+				<!-- Not one of ours to sell: Andrea runs these, booked through Airbnb. -->
+				<article class="card beginners" id="beginners">
+					<div class="c-body">
+						<p class="c-kicker">Small group · binoculars provided</p>
+						<h3 class="c-name">
+							<a class="stretch" href={BEGINNER_WALK_URL} target="_blank" rel="noopener">A morning walk for beginners</a>
+						</h3>
+						<p class="c-blurb">New to birding? Join a small group near San Cristóbal and learn to find and name the common birds, with an eye on the plants and other wildlife too.</p>
+						<div class="c-foot">
+							<span class="c-link">Book on Airbnb →</span>
+						</div>
+					</div>
+				</article>
 			</div>
 
 			<p class="panel-foot">{PRICE_NOTE}</p>
@@ -162,15 +161,23 @@
 						<div class="c-img">
 							<img src={trip.image} {...imageAttrs(trip.image)} alt={altFor(trip.image, trip.name)} loading="lazy" />
 							<span class="c-days">{trip.days}</span>
+							<div class="c-route"><RouteMap stops={trip.stops} compact label="{trip.name} route" /></div>
 						</div>
 						<div class="c-body">
 							<p class="c-kicker">{trip.theme}</p>
 							<h3 class="c-name">
 								<a class="stretch" href="{base}/trips/{trip.slug}">{trip.name}</a>
 							</h3>
-							<p class="c-blurb">{trip.summary}</p>
+							<p class="c-blurb"><span class="c-beyond">Beyond the birds</span>{trip.beyond}</p>
 							<p class="c-birds">{trip.birds.join(' · ')}</p>
 							<div class="c-foot">
+								{#if trip.priceMxn}
+									<div class="c-meta">
+										<span class="c-price">{approxUsd(trip.priceMxn)}</span>
+										<span class="c-mxn">{fmtMxn(trip.priceMxn)}</span>
+										<span class="c-party">1–2 people</span>
+									</div>
+								{/if}
 								<span class="c-link">See the itinerary →</span>
 							</div>
 						</div>
@@ -180,144 +187,11 @@
 
 			<p class="panel-foot">
 				None of these quite right?
-				<button class="inline-link" onclick={() => show('personalised')}>Build your own →</button>
+				<a class="inline-link" href="{base}/plan">Plan a trip around your birds →</a>
 			</p>
 		</div>
 	</section>
 
-<section class="panel" hidden={panel !== 'personalised'}>
-		<div class="wrap">
-			<div class="build">
-				<!-- An exit, at the top, before anybody has invested four questions in a
-				     thing that turns out not to be what they wanted. The builder is the
-				     best way to reach us when you know the shape of your trip and the
-				     worst when you do not, and the ones who do not are exactly the ones
-				     who quietly close the tab instead of asking. -->
-				<p class="build-out">
-					Not ready to plan a trip?
-					<a href="{base}/contact">Just ask us a question →</a>
-				</p>
-
-				<div class="q">
-					<h3><span class="qn">1</span> How long do you have?</h3>
-					<div class="chips">
-						{#each DURATIONS as d (d)}
-							<button
-								class="chip"
-								class:on={duration === d}
-								onclick={() => (duration = duration === d ? '' : d)}
-							>
-								{d}
-							</button>
-						{/each}
-					</div>
-				</div>
-
-				<div class="q">
-					<h3><span class="qn">2</span> When might you come?</h3>
-					<input
-						class="txt"
-						type="text"
-						bind:value={startDate}
-						placeholder="e.g. March 2027, or sometime next winter"
-						aria-label="Possible start date"
-					/>
-				</div>
-
-				<div class="q">
-					<h3><span class="qn">3</span> Which birds are you after?</h3>
-					<textarea
-						class="txt"
-						rows="4"
-						bind:value={targets}
-						placeholder="Horned Guan, Pink-headed Warbler, anything endemic…"
-						aria-label="Target birds"
-					></textarea>
-					<a class="ebird" href={EBIRD_TARGETS} target="_blank" rel="noopener">
-						Build a Chiapas target list on eBird →
-					</a>
-
-					<!-- Birds picked off the map land here rather than under it: typing a
-					     name and tapping one are two ways of answering this question, so
-					     both answers belong to it. -->
-					{#if pickedBirds.length}
-						<div class="picked">
-							<div class="pk-row">
-								<span class="pk-lbl">From the map</span>
-								<div class="pk-chips">
-									{#each pickedBirds as bird (bird)}
-										<button
-											class="pk"
-											onclick={() => (pickedBirds = pickedBirds.filter((b) => b !== bird))}
-										>
-											{bird}<span class="pk-x">×</span>
-										</button>
-									{/each}
-								</div>
-							</div>
-						</div>
-					{/if}
-				</div>
-
-				<div class="q">
-					<h3><span class="qn">4</span> Anywhere you already want to go?</h3>
-					<SiteMap inForm bind:pickedSites bind:pickedBirds />
-
-					{#if pickedSites.length}
-						<div class="picked">
-							<div class="pk-row">
-								<span class="pk-lbl">Itinerary</span>
-								<div class="pk-chips">
-									{#each pickedSites as site (site)}
-										<button
-											class="pk"
-											onclick={() => (pickedSites = pickedSites.filter((s) => s !== site))}
-										>
-											{site}<span class="pk-x">×</span>
-										</button>
-									{/each}
-								</div>
-							</div>
-						</div>
-					{/if}
-				</div>
-			</div>
-
-			<div class="handoff">
-				<div class="ho-head">
-					<h2>Send it over</h2>
-					{#if answered > 0}
-						<p class="ho-sum">
-							Coming with your message:
-							{#if duration}<b>{duration}</b>{/if}
-							{#if startDate}<b>{startDate}</b>{/if}
-							{#if targets}<b>your target birds</b>{/if}
-							{#if pickedSites.length}
-								<b>{pickedSites.length} site{pickedSites.length === 1 ? '' : 's'}</b>
-							{/if}
-							{#if pickedBirds.length}
-								<b>{pickedBirds.length} bird{pickedBirds.length === 1 ? '' : 's'}</b>
-							{/if}
-						</p>
-					{:else}
-						<p class="ho-sum muted">
-							Nothing filled in above yet — that's fine, tell us in the message instead.
-						</p>
-					{/if}
-				</div>
-				<ContactForm
-					kind="personalised"
-					prefill={{
-						'Trip length': duration,
-						'Possible dates': startDate,
-						'Target birds': targets,
-						'Sites chosen on the map': pickedSites.join(', '),
-						'Birds chosen on the map': pickedBirds.join(', ')
-					}}
-				/>
-			</div>
-		</div>
-	</section>
 
 <style>
 	.hero {
@@ -328,9 +202,9 @@
 		background:
 			linear-gradient(
 				180deg,
-				rgba(22, 36, 31, 0.35) 0%,
-				rgba(22, 36, 31, 0.3) 40%,
-				rgba(22, 36, 31, 0.9) 100%
+				rgba(38, 48, 58, 0.35) 0%,
+				rgba(38, 48, 58, 0.3) 40%,
+				rgba(38, 48, 58, 0.9) 100%
 			),
 			/* Original crop used gravity 0.8x0.2; centring cut the trogon's head off. */
 			var(--hero-img) 80% 20%/cover no-repeat;
@@ -442,7 +316,7 @@
 	.card:hover {
 		border-color: var(--canopy);
 		transform: translateY(-3px);
-		box-shadow: 0 12px 30px rgba(22, 36, 31, 0.08);
+		box-shadow: 0 12px 30px rgba(38, 48, 58, 0.08);
 	}
 	.c-img {
 		position: relative;
@@ -459,14 +333,33 @@
 	.card:hover .c-img img {
 		transform: scale(1.05);
 	}
+	/* Where in Chiapas the route goes, in the corner of the photo. */
+	.c-route {
+		position: absolute;
+		left: 12px;
+		bottom: 12px;
+		width: 136px;
+		padding: 6px;
+		background: rgba(255, 255, 255, 0.9);
+		border-radius: 6px;
+		box-shadow: 0 2px 10px rgba(38, 48, 58, 0.18);
+		pointer-events: none;
+	}
+	@media (max-width: 560px) {
+		.c-route {
+			width: 104px;
+			left: 10px;
+			bottom: 10px;
+		}
+	}
 	.c-days {
 		position: absolute;
 		top: 0.8rem;
 		right: 0.8rem;
-		background: rgba(22, 36, 31, 0.88);
+		background: rgba(38, 48, 58, 0.88);
 		color: #fff;
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.04em;
 		padding: 4px 9px;
 		border-radius: 3px;
@@ -479,7 +372,7 @@
 	}
 	.c-kicker {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -535,13 +428,13 @@
 	}
 	.c-mxn {
 		font-family: var(--mono);
-		font-size: 12px;
+		font-size: 13px;
 		color: var(--ink);
 		margin-top: 2px;
 	}
 	.c-party {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		color: var(--stone);
 	}
 	.c-link {
@@ -561,7 +454,7 @@
 	}
 	.c-note {
 		font-family: var(--mono);
-		font-size: 10.5px;
+		font-size: 13px;
 		color: var(--lichen);
 		margin-top: 0.9rem;
 	}
@@ -614,207 +507,28 @@
 		border-color: var(--phwa);
 	}
 
+	.c-beyond {
+		display: block;
+		font-family: var(--mono);
+		font-size: 13px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--canopy);
+		margin-bottom: 0.25rem;
+	}
+	.tab-link {
+		text-decoration: none;
+		color: inherit;
+	}
+	.beginners {
+		background: var(--mist);
+		border-style: dashed;
+	}
+	.inline-link {
+		text-decoration: none;
+	}
 	.panel[hidden] {
 		display: none;
-	}
-
-	/* ── builder ── */
-	.build {
-		display: flex;
-		flex-direction: column;
-		gap: 2.8rem;
-	}
-	/* Deliberately quiet: an exit, not a competing offer. The gap on .build is
-	   2.8rem, which would leave this floating a long way from question 1, so it
-	   pulls its own bottom margin back in. */
-	.build-out {
-		margin-bottom: -2rem;
-		font-size: 15px;
-		color: var(--stone);
-	}
-	.build-out a {
-		color: var(--canopy);
-		font-weight: 700;
-		text-decoration: none;
-		border-bottom: 1.5px solid var(--canopy);
-		padding-bottom: 1px;
-	}
-	.build-out a:hover {
-		color: var(--phwa);
-		border-color: var(--phwa);
-	}
-
-	.q h3 {
-		font-family: var(--display);
-		font-weight: 500;
-		font-size: 22px;
-		display: flex;
-		align-items: center;
-		gap: 0.7rem;
-		margin-bottom: 0.9rem;
-	}
-	.qn {
-		font-family: var(--mono);
-		font-size: 11px;
-		color: var(--phwa);
-		border: 1px solid rgba(214, 68, 111, 0.4);
-		border-radius: 50%;
-		width: 24px;
-		height: 24px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-	}
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-	}
-	.chip {
-		font-size: 14px;
-		background: var(--white);
-		border: 1px solid var(--rule);
-		border-radius: 3px;
-		padding: 8px 14px;
-		color: var(--canopy);
-		cursor: pointer;
-		transition:
-			background 0.14s,
-			border-color 0.14s,
-			color 0.14s;
-	}
-	.chip:hover {
-		border-color: var(--canopy);
-	}
-	.chip.on {
-		background: var(--ink);
-		border-color: var(--ink);
-		color: #fff;
-	}
-	.txt {
-		/* Inputs and textareas are inline-level by default, so the eBird link below
-		   flowed up beside the box instead of under it. */
-		display: block;
-		width: 100%;
-		max-width: 620px;
-		font-family: var(--body);
-		font-size: 15px;
-		padding: 0.75rem 0.9rem;
-		border: 1px solid var(--rule);
-		border-radius: 4px;
-		background: var(--white);
-		color: var(--ink);
-	}
-	.txt:focus {
-		outline: 2px solid var(--phwa);
-		outline-offset: 1px;
-		border-color: transparent;
-	}
-	textarea.txt {
-		resize: vertical;
-	}
-	.ebird {
-		display: inline-block;
-		margin-top: 0.9rem;
-		font-family: var(--mono);
-		font-size: 12px;
-		letter-spacing: 0.03em;
-		color: var(--canopy);
-		text-decoration: none;
-		border-bottom: 1px solid var(--rule);
-		padding-bottom: 2px;
-	}
-	.ebird:hover {
-		color: var(--phwa);
-		border-color: var(--phwa);
-	}
-
-	/* What the map has added so far, kept in view while you carry on choosing —
-	   and removable here, since going back to find the site again to un-add it
-	   would be the long way round. */
-	.picked {
-		display: flex;
-		flex-direction: column;
-		gap: 0.7rem;
-		margin-top: 1.2rem;
-		padding: 1rem 1.1rem;
-		border: 1px solid var(--rule);
-		border-radius: 5px;
-		background: var(--white);
-	}
-	.pk-row {
-		display: flex;
-		align-items: baseline;
-		gap: 0.9rem;
-		flex-wrap: wrap;
-	}
-	.pk-lbl {
-		font-family: var(--mono);
-		font-size: 10px;
-		letter-spacing: 0.07em;
-		text-transform: uppercase;
-		color: var(--stone);
-		min-width: 76px;
-	}
-	.pk-chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-	}
-	.pk {
-		display: inline-flex;
-		align-items: center;
-		gap: 7px;
-		font-family: var(--body);
-		font-size: 13px;
-		background: var(--mist);
-		border: 1px solid var(--rule);
-		border-radius: 3px;
-		padding: 4px 9px;
-		color: var(--ink);
-		cursor: pointer;
-	}
-	.pk:hover {
-		border-color: var(--phwa);
-		color: var(--phwa);
-	}
-	.pk-x {
-		color: var(--stone);
-		font-size: 14px;
-		line-height: 1;
-	}
-	.pk:hover .pk-x {
-		color: var(--phwa);
-	}
-
-	.handoff {
-		margin-top: 3.5rem;
-		padding-top: 2.5rem;
-		border-top: 1px solid var(--rule);
-	}
-	.ho-head h2 {
-		font-family: var(--display);
-		font-weight: 400;
-		font-size: 30px;
-		margin-bottom: 0.5rem;
-	}
-	.ho-sum {
-		font-size: 15px;
-		color: var(--stone);
-		margin-bottom: 1.8rem;
-	}
-	.ho-sum b {
-		color: var(--ink);
-		font-weight: 400;
-		background: var(--mist);
-		border-radius: 3px;
-		padding: 2px 8px;
-		margin-right: 4px;
-		display: inline-block;
-	}
-	.ho-sum.muted {
-		font-style: italic;
 	}
 
 	@media (max-width: 820px) {

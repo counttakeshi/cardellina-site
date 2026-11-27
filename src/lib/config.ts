@@ -35,6 +35,9 @@ export const EBIRD_TARGETS =
  */
 export const CLARITY_PROJECT_ID = 'x2y20srabx';
 
+/** Google Tag Manager container, which carries Google Analytics. Empty switches it off. */
+export const GTM_CONTAINER_ID = 'GTM-W4ZJSM53';
+
 /**
  * WhatsApp, in the shape wa.me expects: country code then number, no plus, no
  * spaces. Unchanged from the number the business has always used — the format
@@ -140,3 +143,9 @@ export const REFERRAL_SOURCES = [
 	'A tour company or club',
 	'Other'
 ] as const;
+
+/** Andrea's beginner walks, booked through Airbnb Experiences. */
+export const BEGINNER_WALK_URL = 'https://www.airbnb.mx/experiences/7318205';
+
+/** Google reviews: update the count here and every mention on the site follows. Checked 27 Nov 2026. */
+export const GOOGLE_REVIEW_COUNT = 54;

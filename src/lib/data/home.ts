@@ -125,8 +125,8 @@ export const elevationBands = [
 // frame than the hero's — five of Sergio's six were sitting unused.
 export const tripTeasers = [
 	{
-		title: 'Day tours',
-		body: 'San Cristóbal, Sumidero Canyon, La Sepultura, the Comitán wetlands, or the ruins and rainforest at Palenque. Good on their own, and easy to string together.',
+		title: 'Day trips',
+		body: 'A private morning in the highlands, the canyon, the rainforest at Palenque or the Pacific slope, for one or two people.',
 		cta: 'See day tours →',
 		href: '/trips#day',
 		strip: [
@@ -136,8 +136,8 @@ export const tripTeasers = [
 		]
 	},
 	{
-		title: 'Multi-day routes',
-		body: 'The routes we run most often, from three focused days in the highlands to a full expedition across the state. Each one a starting point rather than a fixed package.',
+		title: 'Multi-day trips',
+		body: 'Three to ten days on a route we know well, adjusted to suit you.',
 		cta: 'See the routes →',
 		href: '/trips#multi-day',
 		strip: [
@@ -147,10 +147,10 @@ export const tripTeasers = [
 		]
 	},
 	{
-		title: 'Build your own',
-		body: "Tell us how long you have, roughly when, and which birds you're after. We'll come back with a route built around your list — this is how most of our trips start.",
-		cta: 'Start building →',
-		href: '/trips#personalised',
+		title: 'Personalised trip',
+		body: "Tell us how long you have and which birds you're after, and we'll plan the route.",
+		cta: 'Plan a trip →',
+		href: '/plan',
 		strip: [
 { src: strip('black-crested-coquette-FVDJjG0PhzhViTMQ.png'), alt: 'Black-crested Coquette' },
 			{ src: strip('banded-wren-YanqLvXMD1UNgz3v.jpg'), alt: 'Banded Wren' },
@@ -267,10 +267,3 @@ export const reviews: Review[] = [
 	}
 ];
 
-export const principles = [
-	'Ethical field craft, meaning careful use of playback and a respectful distance from nesting birds',
-	'We seek out local guides and families doing good work, and build them into our trips',
-	'As friends ourselves, we want our guests to feel like one of the gang, to have a birding-with-friends feel',
-	'Free birding workshops where we can, to encourage local interest in conservation',
-	'Constant scouting, so you see birds few visitors reach'
-];

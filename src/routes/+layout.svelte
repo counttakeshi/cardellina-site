@@ -3,6 +3,7 @@
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Clarity from '$lib/components/Clarity.svelte';
+	import GoogleTagManager from '$lib/components/GoogleTagManager.svelte';
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
 	import { asset } from '$lib/ledger';
 	import type { ConsentChoice } from '$lib/consent';
@@ -52,6 +53,7 @@
 </svelte:head>
 
 <Clarity choice={consent} />
+<GoogleTagManager choice={consent} />
 
 <Nav />
 
@@ -60,5 +62,6 @@
 </main>
 
 <Footer />
+
 
 <CookieBanner onchoice={(c) => (consent = c)} />

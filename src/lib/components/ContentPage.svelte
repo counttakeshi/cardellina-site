@@ -189,7 +189,7 @@
 	}
 	.prose :global(th) {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--stone);
@@ -215,7 +215,7 @@
 	}
 	.sources h2 {
 		font-family: var(--mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -246,7 +246,7 @@
 	}
 	.unchecked {
 		font-family: var(--mono);
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--lichen);
