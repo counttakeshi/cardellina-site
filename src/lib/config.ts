@@ -35,6 +35,9 @@ export const EBIRD_TARGETS =
  */
 export const CLARITY_PROJECT_ID = 'x2y20srabx';
 
+/** Google Tag Manager container, which carries Google Analytics. Empty switches it off. */
+export const GTM_CONTAINER_ID = 'GTM-W4ZJSM53';
+
 /**
  * WhatsApp, in the shape wa.me expects: country code then number, no plus, no
  * spaces. Unchanged from the number the business has always used — the format
