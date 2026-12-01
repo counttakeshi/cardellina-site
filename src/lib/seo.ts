@@ -49,13 +49,34 @@ export interface PageSeo {
  * `metaDescription` for a path changes that page's head and nothing else.
  */
 export const FIXED_PAGE_SEO: Record<string, PageSeo> = {
-	'/': {},
-	'/trips': {},
-	'/birds': {},
-	'/trip-reports': {},
-	'/guides': {},
-	'/partners': {},
-	'/contact': {},
+	'/': {
+		metaDescription:
+			'Birding tours in Chiapas, southern Mexico, from a morning to two weeks. Pink-headed Warbler, Rose-bellied Bunting, and 40+ endemics, with experienced guides.'
+	},
+	'/trips': {
+		metaDescription:
+			'Chiapas birding tours: day trips, multi-day routes, or bespoke tours for your target species, from San Cristóbal to Palenque, Tacaná Volcano and beyond.'
+	},
+	'/birds': {
+		metaDescription:
+			'A guide to the 136 endemic and speciality birds of Chiapas, Mexico, from Horned Guan and Resplendent Quetzal to Rose-bellied Bunting, with habitat.'
+	},
+	'/trip-reports': {
+		metaDescription:
+			'Chiapas birding trip reports from our tours across the state, including Tacaná Volcano, Palenque, Montebello and San Cristóbal, with eBird checklists.'
+	},
+	'/guides': {
+		metaDescription:
+			'English-speaking birding guides in Chiapas: Valente González and Ben Simmons, with around 600 species each in the state, and a team of local guides.'
+	},
+	'/partners': {
+		metaDescription:
+			'Our partner projects: Siyaj Chan, Chol community guides who take us upriver to Yaxchilán, and OATL, bird research and education in the Mixteca Alta.'
+	},
+	'/contact': {
+		metaDescription:
+			"Ask us about birding in Chiapas, a species you're after or what a tour costs. Complete our contact form, WhatsApp us or email, and we reply in 24 hours."
+	},
 	'/plan': {},
 	'/privacy-policy': {}
 };

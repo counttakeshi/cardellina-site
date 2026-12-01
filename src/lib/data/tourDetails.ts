@@ -152,6 +152,7 @@ export const tourDetails: TourDetail[] = [
 		"slug": "san-cristobal",
 		"kind": "day",
 		"title": "San Cristóbal de las Casas",
+		"metaDescription": "A birding day tour from San Cristóbal de las Casas into pine-oak and cloud forest at 2,200 m, for Pink-headed Warbler, Wine-throated Hummingbird and more.",
 		"hero": asset("images/sabes_aves_pink-headed_warbler-A0xjy2JlD8TLpRLX-full.webp"),
 		"heroFocus": "50% 40%",
 		"facts": [
@@ -344,6 +345,7 @@ export const tourDetails: TourDetail[] = [
 		"slug": "palenque",
 		"kind": "day",
 		"title": "Palenque",
+		"metaDescription": "Birding at Palenque, from sunrise around the ruins to rainforest trails and hummingbird feeders, for Keel-billed Toucan, Scarlet Macaw and King Vulture.",
 		"hero": asset("images/palenq-Yle4qa7Q10t5Q9gk-full.webp"),
 		"heroFocus": "50% 50%",
 		"facts": [
@@ -529,6 +531,7 @@ export const tourDetails: TourDetail[] = [
 		"slug": "sumidero-canyon",
 		"kind": "day",
 		"title": "Sumidero Canyon",
+		"metaDescription": "A Sumidero Canyon birding tour from San Cristóbal or Tuxtla: dry forest at the viewpoints for Belted Flycatcher, Slender Sheartail and Bar-winged Oriole.",
 		"hero": asset("images/sabes_aves_canon_del_sumidero-mePJl0M91pTLG4Ja-full.webp"),
 		"heroFocus": "50% 50%",
 		"facts": [
@@ -693,6 +696,7 @@ export const tourDetails: TourDetail[] = [
 		"slug": "comitan",
 		"kind": "day",
 		"title": "Comitán",
+		"metaDescription": "A Comitán birding tour: the Tenam Puente Maya ruins, cypresses at Tzimol and the Comitán wetlands, for Slender Sheartail, Belted Flycatcher and more.",
 		"hero": asset("images/tenam-puente-m6Ljg0VxNXhzeewd-full.webp"),
 		"heroFocus": "50% 50%",
 		"facts": [
