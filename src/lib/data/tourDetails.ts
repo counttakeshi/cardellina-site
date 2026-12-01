@@ -818,7 +818,7 @@ export const tourDetails: TourDetail[] = [
 			"One of the most underrated birding sites in Chiapas, Comitán offers endemic species alongside archaeological ruins, wetland birding and a genuinely off-the-beaten-track day.",
 			"An early start at the Tenam Puente Maya ruins, a beautiful site for birding at the transition between pine-oak and tropical deciduous forest. Chances at quasi-endemics such as Slender Sheartail and Belted Flycatcher, plus Rock Wren, Botteri's Sparrow, Azure-crowned Hummingbird, Blue-and-white Mockingbird and Lesser Roadrunner.",
 			"We continue to lower elevations at the picturesque town of Tzimol, where ancient cypress trees host Green Jay, Russet-crowned Motmot, Yellow Grosbeak, Canivet's Emerald and Bar-winged Oriole.",
-			"We finish at the wetlands of Comitán, with good chances at White-tailed Kite, White-tailed Hawk, Sora, Grass Wren, Pie-billed Grebe, Black-bellied Whistling-Duck, Tricolored Heron and Lesser Nighthawk."
+			"We finish at the wetlands of Comitán, with good chances at White-tailed Kite, White-tailed Hawk, Sora, Grass Wren, Pied-billed Grebe, Black-bellied Whistling-Duck, Tricolored Heron and Lesser Nighthawk."
 		],
 		"targets": [
 			"Slender Sheartail",
@@ -837,7 +837,7 @@ export const tourDetails: TourDetail[] = [
 			"White-tailed Hawk",
 			"Sora",
 			"Grass Wren",
-			"Pie-billed Grebe",
+			"Pied-billed Grebe",
 			"Black-bellied Whistling-Duck",
 			"Tricolored Heron",
 			"Lesser Nighthawk"
