@@ -5,7 +5,7 @@ import fx from './data/fx.json';
  * fx.json. Changing that one number moves every USD figure on the site.
  * scripts/check-fx.mjs says when to.
  */
-export const PRICE_NOTE = 'Prices are set in Mexican pesos. USD amounts are approximate.';
+export const PRICE_NOTE = 'Prices in Mexican pesos. USD amounts are approximate.';
 
 /** Rounds down to the nearest 5, and never sits just over a hundred: 405 shows as 395. */
 export function approxUsd(mxn: number): string {

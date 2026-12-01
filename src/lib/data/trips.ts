@@ -50,7 +50,7 @@ export const dayTours: DayTour[] = [
 		habitat: 'Pine-oak & cloud forest · 2,200 m',
 		tagline: 'Highland endemics',
 		blurb:
-			'The endangered Pink-headed Warbler on its home ground, alongside highland hummingbirds, jays and owls in the forests around the town.',
+			'At 2,200 m and surrounded by pine-oak and cloud forest, San Cristóbal de las Casas is the ideal place to look for the endangered Pink-headed Warbler.',
 		birds: [
 			'Pink-headed Warbler',
 			'Blue-throated Motmot',
@@ -69,7 +69,7 @@ export const dayTours: DayTour[] = [
 		habitat: 'Tropical rainforest · Maya ruins',
 		tagline: 'Lowland jungle',
 		blurb:
-			'Sunrise on the road to the ruins for toucans, trogons and oropendolas, then shady forest trails, soaring raptors, and a finish at the hummingbird feeders.',
+			'A visit to Palenque National Park, a lowland tropical habitat with Keel-billed Toucans and Scarlet Macaws alongside the most important Mayan ruins in Mexico.',
 		birds: [
 			'Keel-billed Toucan',
 			'Red-capped Manakin',
@@ -88,7 +88,7 @@ export const dayTours: DayTour[] = [
 		habitat: 'Deciduous forest · 1,000 m above the river',
 		tagline: 'Birding above the canyon',
 		blurb:
-			'A full morning at the canyon viewpoints in dry deciduous forest, with a strong cast of localised specialities and impressive views over the Grijalva River.',
+			'A full morning in the deciduous dry forests overlooking the 1,000 m high canyon walls, hosting local specialities and some bamboo thicket rarities.',
 		birds: [
 			'Flammulated Flycatcher',
 			'Red-breasted Chat',
@@ -107,7 +107,7 @@ export const dayTours: DayTour[] = [
 		habitat: 'Pine-oak, dry forest & wetland',
 		tagline: 'Mayan temples & wetlands',
 		blurb:
-			'An off-the-beaten-track day: Maya ruins at the pine-oak/dry-forest transition, ancient cypresses at Tzimol, and the Comitán wetlands to finish.',
+			"An off-the-beaten-track day in one of Chiapas's most underrated regions, searching for such rarities as the Slender Sheartail hummingbird and Belted Flycatcher, alongside barely visited Mayan ruins at Tenam Puente.",
 		birds: [
 			'Belted Flycatcher',
 			'Slender Sheartail',
@@ -125,7 +125,7 @@ export const dayTours: DayTour[] = [
 		habitat: 'Pine-oak & cloud forest · lakes',
 		tagline: 'Highland forest & quetzals',
 		blurb:
-			'First light on the Camino de Cinco Lagos for Resplendent Quetzal, then the lake at El Pojoj, lunch over the water, and either the Chinkultic pyramids or the wetlands to finish.',
+			'The best opportunity in Mexico to see the Resplendent Quetzal, as well as a multitude of cloud forest specialists such as the Azure-hooded Jay and Green-throated Mountain-gem, plus tasty local cuisine and crystal-clear, 200 m deep lakes.',
 		birds: [
 			'Resplendent Quetzal',
 			'Azure-hooded Jay',
@@ -145,7 +145,7 @@ export const dayTours: DayTour[] = [
 		habitat: 'Sierra Madre · dry to humid forest',
 		tagline: 'Pacific-slope specialities',
 		blurb:
-			'The Sierra Madre slopes on the Pacific side, ranging from dry lowland forest up into humid foothills, and the surest ground for the flagship Rose-bellied Bunting alongside a run of west-Mexican specialities.',
+			'A visit to the beginnings of the Sierra Madre, which hosts the incredible micro-endemic Rose-bellied Bunting, Cinnamon-tailed Sparrow, and other West Mexican endemics, with a scenic trip through beautiful peaks, valleys, and rivers.',
 		birds: [
 			'Rose-bellied Bunting',
 			'Orange-breasted Bunting',
