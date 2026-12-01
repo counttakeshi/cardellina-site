@@ -168,7 +168,7 @@
 							<h3 class="c-name">
 								<a class="stretch" href="{base}/trips/{trip.slug}">{trip.name}</a>
 							</h3>
-							<p class="c-blurb"><span class="c-beyond">Beyond the birds</span>{trip.beyond}</p>
+							<p class="c-blurb">{trip.summary}</p>
 							<p class="c-birds">{trip.birds.join(' · ')}</p>
 							<div class="c-foot">
 								{#if trip.priceMxn}
@@ -507,15 +507,6 @@
 		border-color: var(--phwa);
 	}
 
-	.c-beyond {
-		display: block;
-		font-family: var(--mono);
-		font-size: 13px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--canopy);
-		margin-bottom: 0.25rem;
-	}
 	.tab-link {
 		text-decoration: none;
 		color: inherit;

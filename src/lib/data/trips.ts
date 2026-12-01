@@ -31,8 +31,6 @@ export interface MultiDayTrip {
 	birds: string[];
 	days: string;
 	image: string;
-	/** One line on what else the route shows you, besides birds. */
-	beyond: string;
 	/** Map sites in the order the itinerary visits them (ids from sites.ts), for the route map. */
 	stops: string[];
 	/**
@@ -168,7 +166,6 @@ export const multiDayTrips: MultiDayTrip[] = [
 	{
 		slug: 'chiapas-highlights',
 		stops: ['sancris', 'montebello', 'sumidero', 'ocote', 'sepultura'],
-		beyond: "San Cristóbal's old town, the Montebello lakes on the Guatemalan border, and the view down into Sumidero Canyon.",
 		name: 'Chiapas Highlights',
 		theme: 'A taste of everything',
 		summary:
@@ -188,7 +185,6 @@ export const multiDayTrips: MultiDayTrip[] = [
 	{
 		slug: 'volcano-endemics',
 		stops: ['piedra', 'chiquihuite', 'tacana', 'union'],
-		beyond: "Coffee country around Unión Juárez, and a night in a mountain cabin above 3,000 m on Tacaná.",
 		name: 'Volcano Endemics',
 		theme: 'Highlands to the Tacaná foothills',
 		summary:
@@ -208,7 +204,6 @@ export const multiDayTrips: MultiDayTrip[] = [
 	{
 		slug: 'lowland-jungles',
 		stops: ['palenque', 'bonampak', 'yaxchilan', 'naha'],
-		beyond: "The ruins of Palenque, the painted murals at Bonampak, and Yaxchilán by boat on the Usumacinta.",
 		name: 'Lowland Jungles',
 		theme: 'Jungle, ruins and rivers',
 		summary:
@@ -228,7 +223,6 @@ export const multiDayTrips: MultiDayTrip[] = [
 	{
 		slug: 'full-endemics',
 		stops: ['sancris', 'montebello', 'comitan', 'ocote', 'sepultura', 'castano', 'chiquihuite', 'tacana', 'union'],
-		beyond: "San Cristóbal, the Maya site at Tenam Puente, the Montebello lakes and the slopes of Tacaná.",
 		name: 'Full Endemics',
 		theme: 'A wide sweep of Chiapas endemics',
 		summary:
