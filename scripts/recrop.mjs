@@ -34,7 +34,18 @@ const CROPS = [
 	['northern-emerald-toucanet-andres-1', 0.5, 0.36, 1],
 	['keel-billed-toucan-N3wJ3xiANHuwBTFC', 0.5, 0.5, 0.6],
 	['orange-breasted-bunting-sergio', 0.53, 0.45, 0.5],
-	['slender-sheartail-andres-2', 0.45, 0.52, 0.6]
+	['slender-sheartail-andres-2', 0.45, 0.52, 0.6],
+	// Homepage trip-card strips, 1 Dec 2026: centred so they sit in the middle of a narrow slot.
+	['pink-headed-warbler-1-aLtT3eAXkiqtjRWh', 0.51, 0.47, 0.8],
+	['belted-flycatcher-great-photo-iZzV6wprekrFaMzq', 0.5, 0.52, 0.9],
+	['agami-heron-CwzZQHYqe6AfiDTq', 0.45, 0.5, 1],
+	['long-tailed-manakin-photo_-jaime-pa-c-rez-AoPWPGpV7yI0kkl5', 0.5, 0.5, 1],
+	['wine-throated-hummingbird-1KaFhnbxIE9aAt0U', 0.52, 0.52, 0.85],
+	// The people, not the bird: centred on the guests.
+	['montebello-lakes-viewpoint-guests', 0.57, 0.72, 0.64],
+	['guests-birding-forest-edge', 0.325, 0.5, 0.78],
+	// Lowland Jungles gallery: keep the painted figure's head in frame.
+	['bonampak-mural-detail', 0.5, 0.45, 1]
 ];
 
 for (const [stem, cx, cy, side] of CROPS) {

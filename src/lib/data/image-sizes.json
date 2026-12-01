@@ -297,6 +297,36 @@
 				546
 			]
 		},
+		"bonampak-mural-detail": {
+			"full": [
+				1200,
+				1600
+			],
+			"md": [
+				600,
+				800
+			]
+		},
+		"bonampak-mural-figures": {
+			"full": [
+				1200,
+				1600
+			],
+			"md": [
+				600,
+				800
+			]
+		},
+		"bonampak-murals": {
+			"full": [
+				1200,
+				1600
+			],
+			"md": [
+				600,
+				800
+			]
+		},
 		"botteris-sparrow-andres-1": {
 			"full": [
 				738,
@@ -751,6 +781,26 @@
 				551
 			]
 		},
+		"guests-birding-dry-scrub": {
+			"full": [
+				1541,
+				1600
+			],
+			"md": [
+				771,
+				800
+			]
+		},
+		"guests-birding-forest-edge": {
+			"full": [
+				864,
+				717
+			],
+			"md": [
+				800,
+				664
+			]
+		},
 		"hooded-grosbeak-Jnoa3lBHTMdjXHGh": {
 			"full": [
 				1600,
@@ -889,6 +939,16 @@
 			"md": [
 				800,
 				555
+			]
+		},
+		"montebello-lakes-viewpoint-guests": {
+			"full": [
+				1572,
+				1600
+			],
+			"md": [
+				786,
+				800
 			]
 		},
 		"montezuma-oropendola-andres-1": {

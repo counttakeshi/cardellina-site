@@ -119,10 +119,14 @@ export const elevationBands = [
 
 // Three cards, three strip images each. At five apiece the photos became 70px
 // slivers once the grid went to three columns, and no bird survives that.
+// Each strip is two birds either side of one photo from the field, guests
+// being guided or a place, so the cards show a day out with us and not only a
+// list of species (Ben, Dec 2026). The guest photos come from Ben's shared
+// album, pre-cropped to the people; the birds are centred in scripts/recrop.mjs.
 // None of these nine photographs appears anywhere else on the page. The
 // Pink-headed Warbler is deliberately the exception: it is the bird in the logo
 // and the genus the company is named after, and this is a different, better
-// frame than the hero's — five of Sergio's six were sitting unused.
+// frame than the hero's.
 export const tripTeasers = [
 	{
 		title: 'Day trips',
@@ -130,9 +134,9 @@ export const tripTeasers = [
 		cta: 'See day tours →',
 		href: '/trips#day',
 		strip: [
-			{ src: strip('belted-flycatcher-great-photo-iZzV6wprekrFaMzq.jpg'), alt: 'Belted Flycatcher' },
-			{ src: strip('screech-owl-dOq8VPoBxgFQDKM9.jpg'), alt: 'Bearded Screech-Owl' },
-			{ src: strip('pink-headed-warbler-1-aLtT3eAXkiqtjRWh.jpg'), alt: 'Pink-headed Warbler' }
+			{ src: strip('pink-headed-warbler-1-aLtT3eAXkiqtjRWh.jpg'), alt: 'Pink-headed Warbler' },
+			{ src: strip('guests-birding-forest-edge.jpg'), alt: 'Guests with binoculars at a forest edge' },
+			{ src: strip('belted-flycatcher-great-photo-iZzV6wprekrFaMzq.jpg'), alt: 'Belted Flycatcher' }
 		]
 	},
 	{
@@ -141,9 +145,9 @@ export const tripTeasers = [
 		cta: 'See the routes →',
 		href: '/trips#multi-day',
 		strip: [
-			{ src: strip('wine-throated-hummingbird-1KaFhnbxIE9aAt0U.jpg'), alt: 'Wine-throated Hummingbird' },
 			{ src: strip('agami-heron-CwzZQHYqe6AfiDTq.jpg'), alt: 'Agami Heron' },
-			{ src: strip('ornate-hawk-eagle-mP4OGNwpvehoNJQq.jpg'), alt: 'Ornate Hawk-Eagle' }
+			{ src: strip('montebello-lakes-viewpoint-guests.jpg'), alt: 'Guests at a viewpoint over the Montebello lakes' },
+			{ src: strip('wine-throated-hummingbird-1KaFhnbxIE9aAt0U.jpg'), alt: 'Wine-throated Hummingbird' }
 		]
 	},
 	{
@@ -152,8 +156,8 @@ export const tripTeasers = [
 		cta: 'Plan a trip →',
 		href: '/plan',
 		strip: [
-{ src: strip('black-crested-coquette-FVDJjG0PhzhViTMQ.png'), alt: 'Black-crested Coquette' },
-			{ src: strip('banded-wren-YanqLvXMD1UNgz3v.jpg'), alt: 'Banded Wren' },
+			{ src: strip('black-crested-coquette-FVDJjG0PhzhViTMQ.png'), alt: 'Black-crested Coquette' },
+			{ src: strip('guests-birding-dry-scrub.jpg'), alt: 'Three birders with binoculars on a dry-forest track' },
 			{
 				src: strip('long-tailed-manakin-photo_-jaime-pa-c-rez-AoPWPGpV7yI0kkl5.jpg'),
 				alt: 'Long-tailed Manakin'

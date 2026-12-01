@@ -20,10 +20,12 @@ export interface TourPhoto {
 	thumb: string;
 	full: string;
 	alt: string;
-	/** The bird. Kept short — this is the thumbnail label. */
+	/** The bird, or the place. Kept short: this is the thumbnail label. */
 	caption: string;
 	/** Photographer, shown only in the lightbox. Absent when none is required. */
 	credit?: string;
+	/** A place rather than a bird, so the gallery can say it shows both. */
+	place?: boolean;
 }
 
 export interface ItineraryDay {
@@ -244,7 +246,8 @@ export const tourDetails: TourDetail[] = [
 				"thumb": asset("images/cloud-forest-birding-montetik-viewpoint-profile-m6L2jlGWKxSEPljw-thumb.webp"),
 				"full": asset("images/cloud-forest-birding-montetik-viewpoint-profile-m6L2jlGWKxSEPljw-full.webp"),
 				"alt": "Cloud forest at the Montetik viewpoint",
-				"caption": "Cloud forest at the Montetik viewpoint"
+				"caption": "Cloud forest at the Montetik viewpoint",
+				"place": true
 			},
 			{
 				"thumb": asset("images/garnet-throated-hummingbird-andres-1-thumb.webp"),
@@ -405,7 +408,8 @@ export const tourDetails: TourDetail[] = [
 				"thumb": asset("images/palenq-Yle4qa7Q10t5Q9gk-thumb.webp"),
 				"full": asset("images/palenq-Yle4qa7Q10t5Q9gk-full.webp"),
 				"alt": "Rainforest around the ruins",
-				"caption": "Rainforest around the ruins"
+				"caption": "Rainforest around the ruins",
+				"place": true
 			},
 			{
 				"thumb": asset("images/1759259147357-Y4LPxjKeznsOKOKp-thumb.webp"),
@@ -557,7 +561,8 @@ export const tourDetails: TourDetail[] = [
 				"thumb": asset("images/sabes_aves_canon_del_sumidero-mePJl0M91pTLG4Ja-thumb.webp"),
 				"full": asset("images/sabes_aves_canon_del_sumidero-mePJl0M91pTLG4Ja-full.webp"),
 				"alt": "Sumidero Canyon",
-				"caption": "Sumidero Canyon"
+				"caption": "Sumidero Canyon",
+				"place": true
 			},
 			{
 				"thumb": asset("images/belted-flycatcher-great-photo-iZzV6wprekrFaMzq-thumb.webp"),
@@ -754,7 +759,8 @@ export const tourDetails: TourDetail[] = [
 				"thumb": asset("images/tenam-puente-m6Ljg0VxNXhzeewd-thumb.webp"),
 				"full": asset("images/tenam-puente-m6Ljg0VxNXhzeewd-full.webp"),
 				"alt": "Tenam Puente ruins",
-				"caption": "Tenam Puente ruins"
+				"caption": "Tenam Puente ruins",
+				"place": true
 			},
 			{
 				"thumb": asset("images/lesser-roadrunner-sergio-thumb.webp"),
@@ -1620,6 +1626,13 @@ export const tourDetails: TourDetail[] = [
 				"credit": "Jaime Pérez"
 			},
 			{
+				"thumb": asset("images/bonampak-murals-thumb.webp"),
+				"full": asset("images/bonampak-murals-full.webp"),
+				"alt": "Painted murals of a procession at Bonampak, in turquoise, ochre and red",
+				"caption": "The murals at Bonampak",
+				"place": true
+			},
+			{
 				"thumb": asset("images/lovely-cotinga-kMeBqQD8MqFZoxbw-thumb.webp"),
 				"full": asset("images/lovely-cotinga-kMeBqQD8MqFZoxbw-full.webp"),
 				"alt": "Lovely Cotinga",
@@ -1645,6 +1658,13 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Black Hawk-Eagle",
 				"caption": "Black Hawk-Eagle",
 				"credit": "Juan Pérez"
+			},
+			{
+				"thumb": asset("images/bonampak-mural-detail-thumb.webp"),
+				"full": asset("images/bonampak-mural-detail-full.webp"),
+				"alt": "Detail of a painted figure with a jade ear ornament, Bonampak",
+				"caption": "Mural detail, Bonampak",
+				"place": true
 			},
 			{
 				"thumb": asset("images/purple-crowned-fairy-andres-1-thumb.webp"),
@@ -1673,6 +1693,13 @@ export const tourDetails: TourDetail[] = [
 				"alt": "Collared Aracari",
 				"caption": "Collared Aracari",
 				"credit": "Jaime Pérez"
+			},
+			{
+				"thumb": asset("images/bonampak-mural-figures-thumb.webp"),
+				"full": asset("images/bonampak-mural-figures-full.webp"),
+				"alt": "Painted figures holding staffs, Bonampak murals",
+				"caption": "Painted figures, Bonampak",
+				"place": true
 			},
 			{
 				"thumb": asset("images/black-headed-trogon-8fNX9TIpLIQYBb1q-thumb.webp"),

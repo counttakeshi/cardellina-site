@@ -176,7 +176,9 @@
 			{#if tour.gallery.length}
 				<section class="block">
 					<h2>{tour.kind === 'day' ? 'From the field' : 'On this trip'}</h2>
-					<p class="sub">A selection of birds from this route. Tap to enlarge.</p>
+					<p class="sub">
+						{tour.gallery.some((p) => p.place) ? 'Birds and places' : 'Birds'} from this route. Tap to enlarge.
+					</p>
 					<div class="gallery">
 						{#each tour.gallery as photo, i (photo.full + i)}
 							<figure>
