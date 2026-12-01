@@ -46,7 +46,7 @@ export const REGIONS: Region[] = [
 	{
 		id: 'canyon',
 		name: 'Sumidero Canyon',
-		elevation: 'about 1,000 m',
+		elevation: 'around 1,000 m',
 		line: 'Dry forest along the rim of the canyon, half an hour from Tuxtla.',
 		birds: ['Belted Flycatcher', 'Slender Sheartail', 'Red-breasted Chat'],
 		color: '#c4902a',

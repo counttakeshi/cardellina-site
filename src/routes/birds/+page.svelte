@@ -20,7 +20,6 @@
 	import { imageAttrs } from '$lib/imageSize';
 	import { accounts } from '$lib/data/accounts';
 	import { liveMarkdownAccountSlugs } from '$lib/content';
-	import SiteMap from '$lib/components/SiteMap.svelte';
 	import { storedTargets, saveTargets, planLink } from '$lib/targets';
 
 	/**
@@ -40,18 +39,16 @@
 
 	/**
 	 * The visitor's target list. A list-holder arrives knowing what they want;
-	 * ticking it here, seeing where those birds are, and carrying the list
-	 * into the planner replaces typing fifteen names into a box.
+	 * ticking it here and carrying the list into the planner replaces typing
+	 * fifteen names into a box.
 	 */
 	let myList = $state<string[]>([]);
-	let showWhere = $state(false);
 	$effect(() => {
 		myList = storedTargets();
 	});
 	function toggleListed(name: string) {
 		myList = myList.includes(name) ? myList.filter((n) => n !== name) : [...myList, name];
 		saveTargets(myList);
-		if (!myList.length) showWhere = false;
 	}
 	let activeTiers = $state<TierGroupCode[]>([]);
 	/** Mobile only: the filters collapse so the sticky bar stays one row tall. */
@@ -203,11 +200,6 @@
 </div>
 
 <div class="wrap library">
-	{#if showWhere && myList.length}
-		<div class="where" id="where">
-			<SiteMap focusBirds={myList} />
-		</div>
-	{/if}
 	{#each grouped as group (group.family)}
 		<h3 class="fam">{group.family}</h3>
 		<div class="fam-list">
@@ -314,9 +306,6 @@
 	<div class="listbar" role="region" aria-label="Your target list">
 		<div class="wrap lb-inner">
 			<span class="lb-count"><b>{myList.length}</b> bird{myList.length === 1 ? '' : 's'} on your list</span>
-			<button class="lb-where" onclick={() => { showWhere = !showWhere; if (showWhere) requestAnimationFrame(() => document.getElementById('where')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}>
-				{showWhere ? 'Hide the map' : 'Where to find them'}
-			</button>
 			<a class="lb-plan" href={planLink(base, myList)}>Plan a trip around these →</a>
 		</div>
 	</div>
@@ -345,10 +334,6 @@
 		border-color: var(--phwa);
 		color: #fff;
 	}
-	.where {
-		margin: 0 0 2.4rem;
-		scroll-margin-top: calc(var(--header-h) + 1rem);
-	}
 	.listbar {
 		position: sticky;
 		bottom: 0;
@@ -367,16 +352,6 @@
 	.lb-count {
 		font-size: 15px;
 		margin-right: auto;
-	}
-	.lb-where {
-		font: inherit;
-		font-size: 15px;
-		color: #fff;
-		background: none;
-		border: 1px solid rgba(255, 255, 255, 0.4);
-		border-radius: 3px;
-		padding: 0.55rem 1rem;
-		cursor: pointer;
 	}
 	.lb-plan {
 		font-size: 15px;

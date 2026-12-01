@@ -54,6 +54,7 @@
 	</svg>
 
 	<div class="rp-side">
+		<p class="rp-lbl">Explore the main birding regions</p>
 		<div class="rp-chips">
 			{#each REGIONS as r (r.id)}
 				<button
@@ -128,6 +129,11 @@
 		flex-direction: column;
 		gap: 0.9rem;
 		min-width: 0;
+	}
+	.rp-lbl {
+		font-size: 15px;
+		color: var(--stone);
+		margin: 0 0 -0.3rem;
 	}
 	.rp-chips {
 		display: grid;

@@ -96,7 +96,7 @@
 </script>
 
 <div class="bp">
-	<p class="bp-lbl">Most asked for</p>
+	<p class="bp-lbl">Some of Chiapas's most sought-after birds</p>
 	<div class="pop">
 		{#each POPULAR as b (b.name)}
 			{@const on = picked.includes(b.name)}
@@ -111,7 +111,7 @@
 	</div>
 
 	<div class="search">
-		<label class="bp-lbl" for="bp-input">Or type any bird</label>
+		<label class="bp-lbl" for="bp-input">You can also enter the name of any species.</label>
 		<div class="box">
 			<input
 				id="bp-input"
@@ -173,14 +173,13 @@
 		flex-direction: column;
 		gap: 1.1rem;
 	}
+	/* Sentence case: these are full sentences now, and a sentence in
+	   uppercase mono reads as shouting. */
 	.bp-lbl {
 		display: block;
-		font-family: var(--mono);
-		font-size: 13px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 15px;
 		color: var(--stone);
-		margin: 0 0 0.5rem;
+		margin: 0 0 0.6rem;
 	}
 	.pop {
 		display: grid;

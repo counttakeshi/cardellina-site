@@ -12,6 +12,7 @@
 	import BirdPicker from '$lib/components/BirdPicker.svelte';
 	import RegionPicker from '$lib/components/RegionPicker.svelte';
 	import { species } from '$lib/data/species';
+	import { onMount } from 'svelte';
 
 	/** Title and description overrides for this page; empty until Ben fills them. */
 	const seo = fixedSeo('/plan');
@@ -28,38 +29,89 @@
 	);
 
 	const DURATIONS = [
-		'A single day',
+		'One day',
 		'2–3 days',
 		'4–7 days',
 		'8–14 days',
-		'Longer than two weeks',
-		'Not sure yet'
+		'More than two weeks',
+		'Not yet decided'
 	];
 
 	/**
-	 * Rough timing first, exact dates optional. The old prompt, "e.g. March
-	 * 2027", read to one visitor as though we were booked up for a year.
+	 * Rough timing first, exact dates only if they have them. The old prompt,
+	 * "e.g. March 2027", read to one visitor as though we were booked up for a
+	 * year.
 	 */
-	const WHEN = ['In the next few weeks', 'In the next few months', 'Further ahead', 'Not sure yet'];
+	const SPECIFIC = 'Specific dates';
+	const WHEN = ['In the next few weeks', 'In the next few months', 'Dates not yet decided', SPECIFIC];
 
 	let duration = $state('');
 	let when = $state('');
-	let startDate = $state('');
+	let dateFrom = $state('');
+	let dateTo = $state('');
 	/** A bird name typed but not yet added to the list. */
 	let typedBird = $state('');
 	let regions = $state<string[]>([]);
 	/** Birds on the list: picked here, or ticked in the bird library and carried over. */
 	let pickedBirds = $state<string[]>([]);
 
-	$effect(() => {
+	/**
+	 * The answers above the form, kept in this tab. "Browse all species" leaves
+	 * the page, and coming back used to start the planner from scratch. The
+	 * birds have their own store (targets.ts), shared with the bird library.
+	 */
+	const DRAFT = 'cardellina:plan';
+	let restored = $state(false);
+
+	onMount(() => {
 		pickedBirds = readTargets(window.location.search);
+		try {
+			const d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null');
+			if (d) {
+				duration = d.duration ?? '';
+				when = d.when ?? '';
+				dateFrom = d.dateFrom ?? '';
+				dateTo = d.dateTo ?? '';
+				typedBird = d.typedBird ?? '';
+				regions = Array.isArray(d.regions) ? d.regions : [];
+			}
+		} catch {
+			// Storage blocked or unreadable: start empty.
+		}
+		restored = true;
 	});
 
-	const dates = $derived([when, startDate.trim()].filter(Boolean).join(', '));
-	const birdsText = $derived([...pickedBirds, typedBird.trim()].filter(Boolean).join(', '));
-	const answered = $derived(
-		[duration, dates, birdsText].filter((v) => v !== '').length + regions.length
+	$effect(() => {
+		const draft = JSON.stringify({ duration, when, dateFrom, dateTo, typedBird, regions });
+		if (!restored) return;
+		try {
+			sessionStorage.setItem(DRAFT, draft);
+		} catch {
+			// Storage blocked: the planner still works, it just won't remember.
+		}
+	});
+
+	function forgetDraft() {
+		try {
+			sessionStorage.removeItem(DRAFT);
+		} catch {
+			// Nothing was stored.
+		}
+	}
+
+	const day = (iso: string) =>
+		new Date(`${iso}T12:00`).toLocaleDateString('en-GB', {
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric'
+		});
+
+	const dates = $derived(
+		when === SPECIFIC
+			? [dateFrom, dateTo].filter(Boolean).map(day).join(' to ') || SPECIFIC
+			: when
 	);
+	const birdsText = $derived([...pickedBirds, typedBird.trim()].filter(Boolean).join(', '));
 </script>
 
 <Seo
@@ -84,7 +136,7 @@
 		</p>
 
 		<div class="q">
-			<h3><span class="qn">1</span> How long do you have?</h3>
+			<h3><span class="qn">1</span> How much time do you have?</h3>
 			<div class="chips">
 				{#each DURATIONS as d (d)}
 					<button class="chip" class:on={duration === d} onclick={() => (duration = duration === d ? '' : d)}>
@@ -95,53 +147,53 @@
 		</div>
 
 		<div class="q">
-			<h3><span class="qn">2</span> When might you come?</h3>
+			<h3><span class="qn">2</span> When are you planning to visit?</h3>
 			<div class="chips">
 				{#each WHEN as w (w)}
 					<button class="chip" class:on={when === w} onclick={() => (when = when === w ? '' : w)}>{w}</button>
 				{/each}
 			</div>
-			<input
-				class="txt dates"
-				type="text"
-				bind:value={startDate}
-				placeholder="Dates, if you have them"
-				aria-label="Dates, if you have them"
-			/>
+			{#if when === SPECIFIC}
+				<div class="dates">
+					<label>
+						From
+						<input class="txt" type="date" bind:value={dateFrom} />
+					</label>
+					<label>
+						To
+						<input class="txt" type="date" bind:value={dateTo} min={dateFrom || undefined} />
+					</label>
+				</div>
+			{/if}
 		</div>
 
 		<div class="q">
-			<h3><span class="qn">3</span> Which birds are you after?</h3>
+			<h3><span class="qn">3</span> Which species would you particularly like to see?</h3>
 			<BirdPicker bind:picked={pickedBirds} bind:pending={typedBird} />
 			<p class="more">
-				<a href="{base}/birds">Browse all {species.length} in our bird list</a>, or
-				<a href={EBIRD_TARGETS} target="_blank" rel="noopener">build a target list on eBird</a>.
+				<a href="{base}/birds">Browse all {species.length} species in our bird list</a> or
+				<a href={EBIRD_TARGETS} target="_blank" rel="noopener">create a target list on eBird</a>.
 			</p>
 		</div>
 
 		<div class="q">
-			<h3><span class="qn">4</span> Anywhere you'd like to go?</h3>
+			<h3><span class="qn">4</span> Which parts of Chiapas interest you?</h3>
 			<RegionPicker bind:picked={regions} />
 		</div>
 	</div>
 
 	<div class="handoff">
 		<div class="ho-head">
-			<h2>Send it over</h2>
-			{#if answered > 0}
-				<p class="ho-sum">
-					Coming with your message:
-					{#if duration}<b>{duration}</b>{/if}
-					{#if dates}<b>{dates}</b>{/if}
-					{#if birdsText}<b>{pickedBirds.length > 1 ? `${pickedBirds.length} birds` : 'your target birds'}</b>{/if}
-					{#if regions.length}<b>{regions.length} region{regions.length === 1 ? '' : 's'}</b>{/if}
-				</p>
-			{:else}
-				<p class="ho-sum muted">Nothing chosen above yet. That's fine, just tell us in the message.</p>
-			{/if}
+			<h2>Your trip enquiry</h2>
+			<p class="ho-sum">
+				Tell us a little more about your plans. We'll review your preferences and get back to you
+				with suggestions.
+			</p>
 		</div>
 		<ContactForm
 			kind="personalised"
+			draftKey="cardellina:plan-form"
+			onsent={forgetDraft}
 			prefill={{
 				'Trip length': duration,
 				'Possible dates': dates,
@@ -151,17 +203,11 @@
 		/>
 	</div>
 
-	<div class="direct">
-		<a class="wa" href={whatsappLink()} target="_blank" rel="noopener">
-			<svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true">
-				<path
-					d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5 0-.1-.6-1.5-.8-2.1-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.3A10 10 0 1 0 12 2z"
-				/>
-			</svg>
-			WhatsApp
-		</a>
-		<a class="mail" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
-	</div>
+	<p class="direct">
+		Alternatively, contact us directly via
+		<a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp</a> or
+		<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.
+	</p>
 </div>
 
 <style>
@@ -314,8 +360,21 @@
 		color: var(--phwa);
 	}
 	.dates {
-		margin-top: 0.7rem;
-		max-width: 360px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem 1.2rem;
+		margin-top: 0.9rem;
+	}
+	.dates label {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		font-size: 14px;
+		color: var(--stone);
+	}
+	.dates .txt {
+		width: 200px;
+		font-size: 16px;
 	}
 
 	.handoff {
@@ -334,54 +393,22 @@
 		color: var(--stone);
 		margin-bottom: 1.8rem;
 	}
-	.ho-sum b {
-		color: var(--ink);
-		font-weight: 400;
-		background: var(--mist);
-		border-radius: 3px;
-		padding: 2px 8px;
-		margin-right: 4px;
-		display: inline-block;
-	}
-	.ho-sum.muted {
-		font-style: italic;
-	}
-
 
 	.direct {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 0.8rem 1.4rem;
 		border-top: 1px solid var(--rule);
 		margin-top: 1rem;
 		padding-top: 2rem;
-	}
-	.wa {
-		display: inline-flex;
-		align-items: center;
-		gap: 9px;
-		background: #25d366;
-		color: #fff;
-		text-decoration: none;
-		font-weight: 700;
 		font-size: 15px;
-		padding: 12px 22px;
-		border-radius: 3px;
+		color: var(--stone);
 	}
-	.wa:hover {
-		background: #1eb356;
+	.direct a {
+		color: var(--canopy);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
 	}
-	.mail {
-		font-size: 15px;
-		color: var(--ink);
-		text-decoration: none;
-		border-bottom: 1px solid var(--rule);
-		padding-bottom: 1px;
-	}
-	.mail:hover {
+	.direct a:hover {
 		color: var(--phwa);
-		border-color: var(--phwa);
 	}
-
 </style>

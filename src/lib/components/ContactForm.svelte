@@ -23,9 +23,77 @@
 		 * collects who is asking.
 		 */
 		prefill?: Record<string, string>;
+		/**
+		 * When set, what the visitor has typed is kept in this tab under this key
+		 * and put back when the form is shown again. The planner sends people off
+		 * to the bird list mid-form, and they came back to empty fields.
+		 */
+		draftKey?: string;
+		/** Called once an enquiry has actually been delivered. */
+		onsent?: () => void;
 	}
 
-	let { kind = 'general', tourName, tourMeta, prefill }: Props = $props();
+	let { kind = 'general', tourName, tourMeta, prefill, draftKey, onsent }: Props = $props();
+
+	let formEl = $state<HTMLFormElement>();
+
+	type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+	/** The fields the visitor fills in: not the hidden context, not the honeypot. */
+	function fields(form: HTMLFormElement): Field[] {
+		return [...form.elements].filter(
+			(el): el is Field =>
+				(el instanceof HTMLInputElement ||
+					el instanceof HTMLSelectElement ||
+					el instanceof HTMLTextAreaElement) &&
+				!!el.name &&
+				el.type !== 'hidden' &&
+				el.name !== '_gotcha'
+		);
+	}
+
+	const isBox = (el: Field): el is HTMLInputElement =>
+		el instanceof HTMLInputElement && el.type === 'checkbox';
+
+	function saveDraft() {
+		if (!draftKey || !formEl) return;
+		const data = Object.fromEntries(
+			fields(formEl).map((el) => [el.name, isBox(el) ? el.checked : el.value])
+		);
+		try {
+			sessionStorage.setItem(draftKey, JSON.stringify(data));
+		} catch {
+			// Storage blocked: the form still works, it just won't remember.
+		}
+	}
+
+	function clearDraft() {
+		try {
+			if (draftKey) sessionStorage.removeItem(draftKey);
+		} catch {
+			// Nothing was stored.
+		}
+	}
+
+	// Session storage rather than local: it lasts as long as the tab, so a name
+	// and email typed on a shared or hostel computer don't wait there for the
+	// next person.
+	$effect(() => {
+		if (!formEl || !draftKey) return;
+		let saved: Record<string, string | boolean> | null = null;
+		try {
+			saved = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null');
+		} catch {
+			return;
+		}
+		if (!saved) return;
+		for (const el of fields(formEl)) {
+			const v = saved[el.name];
+			if (v === undefined) continue;
+			if (isBox(el)) el.checked = v === true;
+			else el.value = String(v);
+		}
+	});
 
 	const prefilled = $derived(
 		Object.entries(prefill ?? {}).filter(([, v]) => v && v.trim() !== '')
@@ -88,6 +156,8 @@
 			track('enquiry_submit');
 			form.reset();
 			topic = '';
+			clearDraft();
+			onsent?.();
 		} catch (err) {
 			status = 'error';
 			errorMessage = err instanceof Error ? err.message : 'Something went wrong.';
@@ -122,7 +192,14 @@
 		page rather than ours. handleSubmit prevents the default once hydrated, so
 		this path is only ever the safety net.
 	-->
-	<form action={CONTACT_ENDPOINT} method="post" onsubmit={handleSubmit}>
+	<form
+		action={CONTACT_ENDPOINT}
+		method="post"
+		onsubmit={handleSubmit}
+		bind:this={formEl}
+		oninput={saveDraft}
+		onchange={saveDraft}
+	>
 		<!-- Context for the notification email, so enquiries are sortable in the inbox. -->
 		<input type="hidden" name="_subject" value={subject} />
 		{#if tourName}
@@ -160,23 +237,17 @@
 				<input id="cf-name" name="Name" type="text" autocomplete="name" required />
 			</div>
 			<div class="field">
-				<label for="cf-email">Email *</label>
+				<label for="cf-email">Email address *</label>
 				<input id="cf-email" name="email" type="email" autocomplete="email" required />
 			</div>
 		</div>
 
-		{#if kind !== 'general'}
+		{#if booking}
 			<div class="field-row">
 				<div class="field">
 					<label for="cf-phone">WhatsApp or phone</label>
 					<input id="cf-phone" name="Phone" type="tel" autocomplete="tel" />
 				</div>
-				{#if kind === 'personalised'}
-					<div class="field">
-						<label for="cf-country">Where are you travelling from?</label>
-						<input id="cf-country" name="Travelling from" type="text" autocomplete="country-name" />
-					</div>
-				{/if}
 			</div>
 		{/if}
 
@@ -267,17 +338,17 @@
 		{:else if kind === 'personalised'}
 			<div class="field-row">
 				<div class="field">
-					<label for="cf-group">How many of you? *</label>
-					<input id="cf-group" name="Group size" type="text" required />
+					<label for="cf-people">Number of people travelling *</label>
+					<input id="cf-people" name="Number of people" type="number" min="1" required />
 				</div>
 				<div class="field">
-					<label for="cf-exp">Birding experience</label>
+					<label for="cf-exp">Your birding experience</label>
 					<select id="cf-exp" name="Birding experience">
 						<option value="">Select…</option>
 						<option>First time birding</option>
-						<option>Casual — I enjoy birds</option>
+						<option>Casual birder</option>
 						<option>Experienced birder</option>
-						<option>Serious lister</option>
+						<option>Dedicated lister</option>
 					</select>
 				</div>
 			</div>
@@ -316,15 +387,24 @@
 
 		<div class="field">
 			<label for="cf-msg">
-				{#if booking || kind === 'personalised'}
+				{#if kind === 'personalised'}
+					Additional information
+				{:else if booking}
 					Anything else we should know?
 				{:else}
 					Your message *
 				{/if}
 			</label>
+			{#if kind === 'personalised'}
+				<p class="hint" id="cf-msg-hint">
+					Dates, other interests, particular species, accommodation preferences or anything else
+					that might help us plan your trip.
+				</p>
+			{/if}
 			<textarea
 				id="cf-msg"
 				name="Message"
+				aria-describedby={kind === 'personalised' ? 'cf-msg-hint' : undefined}
 				rows={kind === 'day' ? 3 : 5}
 				placeholder={kind === 'general'
 					? "A question, a bird you're chasing, or just where you've got to in planning"
@@ -341,7 +421,7 @@
 			they came to say, and nothing depends on an answer.
 		-->
 		<div class="field">
-			<label for="cf-found">How did you find us? <span class="opt">optional</span></label>
+			<label for="cf-found">How did you hear about Cardellina?</label>
 			<select id="cf-found" name="How did you find us">
 				<option value="">Select…</option>
 				{#each REFERRAL_SOURCES as source (source)}
@@ -357,7 +437,7 @@
 		     Someone already writing in about a trip ticks this readily. -->
 		<label class="optin">
 			<input type="checkbox" name="Mailing list" value="Yes, add me" />
-			<span>Send me the occasional trip report and news of new routes. No more than a few a year.</span>
+			<span>I'd like to receive occasional trip reports and news about new routes.</span>
 		</label>
 
 		<!-- Honeypot: off-screen rather than display:none, since some bots skip
@@ -384,12 +464,12 @@
 				{:else if booking}
 					Ask about these dates
 				{:else if kind === 'personalised'}
-					Send it over
+					Submit enquiry
 				{:else}
 					Send it
 				{/if}
 			</button>
-			<p class="fine">We reply within 24 hours.</p>
+			<p class="fine">We aim to reply within 24 hours.</p>
 		</div>
 
 		<p class="status err" role="alert" aria-live="assertive" hidden={status !== 'error'}>
@@ -454,6 +534,13 @@
 		color: var(--ink);
 		margin-bottom: 0.4rem;
 		padding: 0;
+	}
+
+	.hint {
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--stone);
+		margin: -0.1rem 0 0.5rem;
 	}
 
 	.opt {

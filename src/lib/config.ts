@@ -122,7 +122,7 @@ export const SOCIAL_PROFILES: string[] = [
 ].filter(Boolean);
 
 /**
- * "How did you find us?" on the enquiry form.
+ * "How did you hear about Cardellina?" on the enquiry form.
  *
  * Optional, and last, because it is the only question on the form that serves
  * us rather than the person filling it in. It is worth asking because nothing
@@ -136,11 +136,11 @@ export const REFERRAL_SOURCES = [
 	'An AI assistant (ChatGPT, Gemini, Perplexity, Copilot)',
 	'Google Maps or Google reviews',
 	'Tripadvisor',
-	'BirdForum or another forum',
+	'BirdForum or another birding forum',
 	'eBird or a trip report',
 	'Instagram or Facebook',
-	'A friend or past client',
-	'A tour company or club',
+	'Recommendation from a friend or previous client',
+	'A tour company or birding club',
 	'Other'
 ] as const;
 
